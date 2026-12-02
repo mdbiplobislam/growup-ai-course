@@ -15,9 +15,9 @@ function fail(r){ if(r&&r.error){ toast('❌ '+r.error.message); return true; } 
 /* ---------- boot ---------- */
 db.auth.getSession().then(function(r){
   var s=r.data.session;
-  if(!s){ root.innerHTML='<div class="tr-msg">প্রথমে <a href="./">কোর্স সাইটে লগইন</a> করুন।</div>'; return; }
+  if(!s){ root.innerHTML='<div class="tr-msg">প্রথমে <a href="./">কোর্স সাইটে লগইন</a> করুন।<span class="en">Please <a href="./">log in on the course site</a> first.</span></div>'; return; }
   return db.from('profiles').select('*').eq('id',s.user.id).single().then(function(p){
-    if(!p.data||p.data.role!=='trainer'){ root.innerHTML='<div class="tr-msg">এই পাতাটি শুধু প্রশিক্ষকের জন্য। <a href="./">কোর্সে ফিরুন</a></div>'; return; }
+    if(!p.data||p.data.role!=='trainer'){ root.innerHTML='<div class="tr-msg">এই পাতাটি শুধু প্রশিক্ষকের জন্য। <a href="./">কোর্সে ফিরুন</a><span class="en">This page is for trainers only. <a href="./">Back to course</a></span></div>'; return; }
     S.me=p.data;
     return Promise.all([fetch('data/nav.json').then(function(r){return r.json();}).catch(function(){return {titles:{}};}), loadBatches()])
       .then(function(x){ S.titles=x[0].titles||{}; return loadBatch(); });
@@ -63,65 +63,65 @@ function person(uid){ return S.people.filter(function(p){return p.id===uid;})[0]
 function render(){
   var pend=S.subs.filter(function(s){return s.status==='pending';}).length;
   root.innerHTML=
-   '<header class="tr-top"><div class="tr-brand">📋 ট্রেইনার ড্যাশবোর্ড <span>GrowUp AI LMS</span></div>'+
-   '<div class="tr-batch">'+(S.batches.length?'<select id="tr-bsel">'+S.batches.map(function(b){return '<option value="'+b.id+'"'+(S.batch&&b.id===S.batch.id?' selected':'')+'>'+esc(b.name)+(b.active?'':' (বন্ধ)')+'</option>';}).join('')+'</select>':'')+
-   '<a href="./" class="lu-btn">← কোর্স</a><a href="#" class="lu-btn" data-a="out">লগআউট</a></div></header>'+
-   '<nav class="tr-tabs">'+tab('roster','👥 রোস্টার ও অগ্রগতি')+tab('att','📅 উপস্থিতি')+tab('review','📝 Job Sheet রিভিউ'+(pend?' <b>'+bn(pend)+'</b>':''))+tab('batch','⚙️ ব্যাচ সেটিংস')+'</nav>'+
+   '<header class="tr-top"><div class="tr-brand">📋 ট্রেইনার ড্যাশবোর্ড · Trainer Dashboard <span>GrowUp AI LMS</span></div>'+
+   '<div class="tr-batch">'+(S.batches.length?'<select id="tr-bsel">'+S.batches.map(function(b){return '<option value="'+b.id+'"'+(S.batch&&b.id===S.batch.id?' selected':'')+'>'+esc(b.name)+(b.active?'':' (বন্ধ · closed)')+'</option>';}).join('')+'</select>':'')+
+   '<a href="./" class="lu-btn">← কোর্স · Course</a><a href="#" class="lu-btn" data-a="out">লগআউট · Logout</a></div></header>'+
+   '<nav class="tr-tabs">'+tab('roster','👥 রোস্টার ও অগ্রগতি · Roster')+tab('att','📅 উপস্থিতি · Attendance')+tab('review','📝 Job Sheet রিভিউ · Review'+(pend?' <b>'+bn(pend)+'</b>':''))+tab('batch','⚙️ ব্যাচ সেটিংস · Batch settings')+'</nav>'+
    '<main class="tr-main">'+(S.batch?view():batchView())+'</main><div id="tr-modal"></div>';
 }
 function tab(k,l){ return '<a href="#" data-tab="'+k+'" class="'+(S.tab===k?'on':'')+'">'+l+'</a>'; }
 function view(){ return S.tab==='att'?attView():S.tab==='review'?reviewView():S.tab==='batch'?batchView():rosterView(); }
 
 function rosterView(){
-  if(!S.people.length) return '<div class="tr-empty">এই ব্যাচে এখনো কোনো শিক্ষার্থী নেই। তাদের <b>'+esc(location.origin+location.pathname.replace(/trainer\.html$/,''))+'</b> লিংক আর ব্যাচ কোড <b>'+esc(S.batch.join_code)+'</b> দিন।</div>';
+  if(!S.people.length) return '<div class="tr-empty">এই ব্যাচে এখনো কোনো শিক্ষার্থী নেই। তাদের <b>'+esc(location.origin+location.pathname.replace(/trainer\.html$/,''))+'</b> লিংক আর ব্যাচ কোড <b>'+esc(S.batch.join_code)+'</b> দিন।<span class="en">No trainees yet. Share the course link and the batch code '+esc(S.batch.join_code)+'.</span></div>';
   var rows=S.people.map(function(p){ var s=stats(p.id);
-    return '<tr><td><a href="#" data-a="detail" data-id="'+p.id+'"><b>'+esc(p.full_name||'(নাম নেই)')+'</b></a><div class="sm">'+esc(p.email)+' · '+esc(p.phone)+'</div></td>'+
+    return '<tr><td><a href="#" data-a="detail" data-id="'+p.id+'"><b>'+esc(p.full_name||'(নাম নেই · no name)')+'</b></a><div class="sm">'+esc(p.email)+' · '+esc(p.phone)+'</div></td>'+
       '<td><div class="mini"><span style="width:'+Math.round(s.done/TOTAL*100)+'%"></span></div>'+bn(s.done)+'/'+bn(TOTAL)+'</td>'+
       '<td>'+(s.quiz==null?'—':bn(s.quiz)+'%')+'</td><td class="ok">'+bn(s.comp)+'</td><td class="pend">'+bn(s.pend)+'</td><td class="nyc">'+bn(s.nyc)+'</td>'+
       '<td>'+(s.att==null?'—':bn(s.att)+'%')+'</td>'+
-      '<td><a href="#" class="lu-btn" data-a="cert" data-id="'+p.id+'">🎓 সার্টিফিকেট</a></td></tr>'; }).join('');
-  return '<div class="tr-bar"><div><b>'+bn(S.people.length)+'</b> জন শিক্ষার্থী · খোলা আছে Day '+bn(S.batch.unlocked_through)+' পর্যন্ত</div>'+
-    '<div><a href="#" class="lu-btn" data-a="csv">⬇ CSV এক্সপোর্ট</a> <a href="#" class="lu-btn" data-a="reload">↻ রিফ্রেশ</a></div></div>'+
-    '<div class="tr-scroll"><table class="tr-tbl"><thead><tr><th>শিক্ষার্থী</th><th>অগ্রগতি</th><th>কুইজ গড়</th><th>Competent</th><th>অপেক্ষায়</th><th>NYC</th><th>উপস্থিতি</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+      '<td><a href="#" class="lu-btn" data-a="cert" data-id="'+p.id+'">🎓 সার্টিফিকেট · Certificate</a></td></tr>'; }).join('');
+  return '<div class="tr-bar"><div><b>'+bn(S.people.length)+'</b> জন শিক্ষার্থী / trainees · খোলা আছে / Open up to Day '+bn(S.batch.unlocked_through)+'</div>'+
+    '<div><a href="#" class="lu-btn" data-a="csv">⬇ CSV এক্সপোর্ট · Export</a> <a href="#" class="lu-btn" data-a="reload">↻ রিফ্রেশ · Refresh</a></div></div>'+
+    '<div class="tr-scroll"><table class="tr-tbl"><thead><tr><th>শিক্ষার্থী · Trainee</th><th>অগ্রগতি · Progress</th><th>কুইজ গড় · Quiz avg</th><th>Competent</th><th>অপেক্ষায় · Pending</th><th>NYC</th><th>উপস্থিতি · Attendance</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 
 function attView(){
   var map={}; S.att.forEach(function(a){ if(a.date===S.date) map[a.user_id]=a.status; });
   var c={present:0,late:0,absent:0}; Object.keys(map).forEach(function(k){c[map[k]]++;});
-  return '<div class="tr-bar"><div>তারিখ: <input type="date" id="tr-date" value="'+S.date+'"> · উপস্থিত '+bn(c.present)+' · দেরি '+bn(c.late)+' · অনুপস্থিত '+bn(c.absent)+' · বাকি '+bn(S.people.length-Object.keys(map).length)+'</div>'+
-    '<div><a href="#" class="lu-btn" data-a="allp">বাকি সবাই উপস্থিত</a></div></div>'+
+  return '<div class="tr-bar"><div>তারিখ / Date: <input type="date" id="tr-date" value="'+S.date+'"> · উপস্থিত / Present '+bn(c.present)+' · দেরি / Late '+bn(c.late)+' · অনুপস্থিত / Absent '+bn(c.absent)+' · বাকি / Unmarked '+bn(S.people.length-Object.keys(map).length)+'</div>'+
+    '<div><a href="#" class="lu-btn" data-a="allp">বাকি সবাই উপস্থিত · Mark rest present</a></div></div>'+
     (S.people.length?'<div class="tr-att">'+S.people.map(function(p){ var st=map[p.id]||'';
       return '<div class="ta-row"><div><b>'+esc(p.full_name)+'</b><div class="sm">'+esc(p.phone)+'</div></div><div class="ta-btns">'+
-        ['present','late','absent'].map(function(k){ return '<button data-a="att" data-id="'+p.id+'" data-s="'+k+'" class="'+k+(st===k?' on':'')+'">'+({present:'উপস্থিত',late:'দেরি',absent:'অনুপস্থিত'})[k]+'</button>'; }).join('')+
-        '</div></div>'; }).join('')+'</div>':'<div class="tr-empty">কোনো শিক্ষার্থী নেই।</div>');
+        ['present','late','absent'].map(function(k){ return '<button data-a="att" data-id="'+p.id+'" data-s="'+k+'" class="'+k+(st===k?' on':'')+'">'+({present:'উপস্থিত · Present',late:'দেরি · Late',absent:'অনুপস্থিত · Absent'})[k]+'</button>'; }).join('')+
+        '</div></div>'; }).join('')+'</div>':'<div class="tr-empty">কোনো শিক্ষার্থী নেই।<span class="en">No trainees yet.</span></div>');
 }
 
 function reviewView(){
   var list=S.subs.filter(function(s){ return S.subFilter==='all'||s.status===S.subFilter; });
   var f=function(k,l){ return '<a href="#" data-a="sf" data-s="'+k+'" class="chip'+(S.subFilter===k?' on':'')+'">'+l+'</a>'; };
-  return '<div class="tr-bar"><div>'+f('pending','⏳ অপেক্ষায়')+f('not_yet_competent','🔁 NYC')+f('competent','✅ Competent')+f('all','সব')+'</div><div>'+bn(list.length)+'টি</div></div>'+
+  return '<div class="tr-bar"><div>'+f('pending','⏳ অপেক্ষায় · Pending')+f('not_yet_competent','🔁 NYC')+f('competent','✅ Competent')+f('all','সব · All')+'</div><div>'+bn(list.length)+'টি</div></div>'+
    (list.length?list.map(function(s){ var p=person(s.user_id);
      return '<div class="rv-card '+s.status+'"><div class="rv-h"><div><b>'+esc(p.full_name)+'</b> · Day '+s.day+' — '+esc(S.titles[s.day]||'')+'</div><div class="sm">'+new Date(s.updated_at).toLocaleString('bn-BD',{timeZone:'Asia/Dhaka'})+'</div></div>'+
        '<div class="rv-l">🔗 <a href="'+esc(s.link)+'" target="_blank" rel="noopener noreferrer">'+esc(s.link)+'</a></div>'+
        (s.note?'<div class="rv-n">'+esc(s.note)+'</div>':'')+
-       '<textarea id="fb-'+s.id+'" rows="2" placeholder="মন্তব্য / ফিডব্যাক (শিক্ষার্থী দেখতে পাবে)">'+esc(s.feedback)+'</textarea>'+
+       '<textarea id="fb-'+s.id+'" rows="2" placeholder="মন্তব্য / Feedback (শিক্ষার্থী দেখতে পাবে · visible to trainee)">'+esc(s.feedback)+'</textarea>'+
        '<div class="rv-b"><button data-a="rv" data-id="'+s.id+'" data-s="competent" class="ok">✅ Competent</button>'+
        '<button data-a="rv" data-id="'+s.id+'" data-s="not_yet_competent" class="nyc">🔁 Not Yet Competent</button>'+
-       (s.status!=='pending'?'<button data-a="rv" data-id="'+s.id+'" data-s="pending">⏳ অপেক্ষায় ফেরত</button>':'')+'</div></div>';
-   }).join(''):'<div class="tr-empty">এই ফিল্টারে কোনো জমা নেই।</div>');
+       (s.status!=='pending'?'<button data-a="rv" data-id="'+s.id+'" data-s="pending">⏳ অপেক্ষায় ফেরত · Back to pending</button>':'')+'</div></div>';
+   }).join(''):'<div class="tr-empty">এই ফিল্টারে কোনো জমা নেই।<span class="en">No submissions in this filter.</span></div>');
 }
 
 function batchView(){
   var b=S.batch;
   return (b?'<div class="bs-card"><h3>'+esc(b.name)+'</h3>'+
-    '<label>ব্যাচের নাম<input id="bs-name" value="'+esc(b.name)+'"></label>'+
-    '<label>ব্যাচ কোড (শিক্ষার্থী সাইন-আপে দেবে)<input id="bs-code" value="'+esc(b.join_code)+'"></label>'+
-    '<label>শুরুর তারিখ<input type="date" id="bs-start" value="'+esc(b.start_date||'')+'"></label>'+
-    '<label>শিক্ষার্থীদের জন্য খোলা: Day <b id="bs-ulv">'+bn(b.unlocked_through)+'</b> পর্যন্ত<input type="range" id="bs-ul" min="0" max="'+TOTAL+'" value="'+b.unlocked_through+'"></label>'+
-    '<label class="ck"><input type="checkbox" id="bs-active"'+(b.active?' checked':'')+'> সক্রিয় (নতুন সাইন-আপ নেওয়া হবে)</label>'+
-    '<button class="lp-btn" data-a="bsave">সংরক্ষণ</button></div>':'')+
-    '<div class="bs-card"><h3>＋ নতুন ব্যাচ</h3><label>নাম<input id="nb-name" placeholder="GrowUp AI Batch 02"></label><label>কোড<input id="nb-code" placeholder="GROWUP-B02"></label>'+
-    '<button class="lp-btn" data-a="bnew">ব্যাচ তৈরি</button></div>';
+    '<label>ব্যাচের নাম / Batch name<input id="bs-name" value="'+esc(b.name)+'"></label>'+
+    '<label>ব্যাচ কোড / Batch code (শিক্ষার্থী সাইন-আপে দেবে · trainees enter it at sign-up)<input id="bs-code" value="'+esc(b.join_code)+'"></label>'+
+    '<label>শুরুর তারিখ / Start date<input type="date" id="bs-start" value="'+esc(b.start_date||'')+'"></label>'+
+    '<label>শিক্ষার্থীদের জন্য খোলা / Open for trainees: Day <b id="bs-ulv">'+bn(b.unlocked_through)+'</b> পর্যন্ত · up to<input type="range" id="bs-ul" min="0" max="'+TOTAL+'" value="'+b.unlocked_through+'"></label>'+
+    '<label class="ck"><input type="checkbox" id="bs-active"'+(b.active?' checked':'')+'> সক্রিয় · Active (নতুন সাইন-আপ নেওয়া হবে · accepts new sign-ups)</label>'+
+    '<button class="lp-btn" data-a="bsave">সংরক্ষণ · Save</button></div>':'')+
+    '<div class="bs-card"><h3>＋ নতুন ব্যাচ · New batch</h3><label>নাম / Name<input id="nb-name" placeholder="GrowUp AI Batch 02"></label><label>কোড / Code<input id="nb-code" placeholder="GROWUP-B02"></label>'+
+    '<button class="lp-btn" data-a="bnew">ব্যাচ তৈরি · Create batch</button></div>';
 }
 
 /* ---------- detail + certificate ---------- */
@@ -129,31 +129,31 @@ function detail(uid){
   var p=person(uid), s=stats(uid), done={}; S.progress.forEach(function(x){ if(x.user_id===uid) done[x.day]=1; });
   var sub={}; s.subs.forEach(function(x){sub[x.day]=x.status;});
   var cells=''; for(var i=1;i<=TOTAL;i++){ var k=pad(i);
-    cells+='<div class="dc'+(done[k]?' d':'')+(sub[k]?' '+sub[k]:'')+'" title="Day '+k+' — '+esc(S.titles[k]||'')+(s.best[k]!=null?' · কুইজ '+Math.round(s.best[k]*100)+'%':'')+'">'+k+'</div>'; }
+    cells+='<div class="dc'+(done[k]?' d':'')+(sub[k]?' '+sub[k]:'')+'" title="Day '+k+' — '+esc(S.titles[k]||'')+(s.best[k]!=null?' · কুইজ/Quiz '+Math.round(s.best[k]*100)+'%':'')+'">'+k+'</div>'; }
   modal('<h3>'+esc(p.full_name)+'</h3><div class="sm">'+esc(p.email)+' · '+esc(p.phone)+'</div>'+
-    '<div class="dgrid">'+cells+'</div><div class="sm legend"><span class="dc d">✓</span> সম্পন্ন <span class="dc competent">J</span> Competent <span class="dc pending">J</span> অপেক্ষায় <span class="dc not_yet_competent">J</span> NYC</div>'+
-    '<p>সম্পন্ন '+bn(s.done)+' দিন · কুইজ গড় '+(s.quiz==null?'—':bn(s.quiz)+'%')+' · Competent '+bn(s.comp)+' · উপস্থিতি '+(s.att==null?'—':bn(s.att)+'% ('+bn(s.attN)+' দিন)')+'</p>');
+    '<div class="dgrid">'+cells+'</div><div class="sm legend"><span class="dc d">✓</span> সম্পন্ন · Done <span class="dc competent">J</span> Competent <span class="dc pending">J</span> অপেক্ষায় · Pending <span class="dc not_yet_competent">J</span> NYC</div>'+
+    '<p>সম্পন্ন / Completed '+bn(s.done)+' দিন · কুইজ গড় / Quiz avg '+(s.quiz==null?'—':bn(s.quiz)+'%')+' · Competent '+bn(s.comp)+' · উপস্থিতি / Attendance '+(s.att==null?'—':bn(s.att)+'% ('+bn(s.attN)+' দিন)')+'</p>');
 }
 function modal(h){ var m=document.getElementById('tr-modal'); m.innerHTML='<div class="md-ov" data-a="close"></div><div class="md-box"><a href="#" class="md-x" data-a="close">✕</a>'+h+'</div>'; }
 function cert(uid){
-  var p=person(uid), s=stats(uid), w=window.open('','_blank'); if(!w){ toast('পপ-আপ ব্লক হয়েছে — অনুমতি দিন'); return; }
+  var p=person(uid), s=stats(uid), w=window.open('','_blank'); if(!w){ toast('পপ-আপ ব্লক হয়েছে — অনুমতি দিন · Allow pop-ups'); return; }
   var date=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date());
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Certificate — '+esc(p.full_name)+'</title><style>'+
    '@page{size:A4 landscape;margin:0}body{margin:0;font-family:Georgia,"Noto Serif Bengali",serif;background:#eef1f8}'+
    '.c{width:297mm;height:210mm;box-sizing:border-box;padding:18mm;background:#fff;margin:0 auto;position:relative}'+
    '.f{border:3px solid #4f8cff;outline:1px solid #a06cf0;outline-offset:-10px;height:100%;box-sizing:border-box;padding:16mm 20mm;text-align:center}'+
    'h1{font-size:38px;letter-spacing:.06em;margin:8px 0 2px;color:#1f2340}.k{letter-spacing:.3em;font-size:13px;color:#6b6f88;text-transform:uppercase}'+
-   '.n{font-size:40px;margin:22px 0 8px;color:#4f3bd1;font-style:italic}.t{font-size:16px;line-height:1.7;color:#37352f;max-width:200mm;margin:0 auto}'+
+   '.n{font-size:40px;margin:22px 0 8px;color:#4f3bd1;font-style:italic}.t{font-size:16px;line-height:1.7;color:#37352f;max-width:200mm;margin:0 auto}.t .bn{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:14px;color:#5b5f73;margin-top:6px}'+
    '.st{display:flex;justify-content:center;gap:28px;margin:20px 0;font-family:system-ui;font-size:13px;color:#5b5f73}.st b{display:block;font-size:20px;color:#1f2340}'+
    '.sg{display:flex;justify-content:space-between;margin-top:26px;font-family:system-ui;font-size:13px;color:#37352f}.sg div{border-top:1px solid #999;padding-top:6px;min-width:60mm}'+
    '@media print{body{background:#fff}.np{display:none}}</style></head><body>'+
-   '<div class="np" style="text-align:center;padding:10px;font-family:system-ui"><button onclick="print()">🖨 প্রিন্ট / PDF সংরক্ষণ</button></div>'+
+   '<div class="np" style="text-align:center;padding:10px;font-family:system-ui"><button onclick="print()">🖨 প্রিন্ট / Print · PDF সংরক্ষণ / Save PDF</button></div>'+
    '<div class="c"><div class="f"><div class="k">GrowUp AI · Certificate of Completion</div><h1>AI Based Basic Technology Training</h1>'+
    '<div class="k" style="margin-top:6px">50-Day Programme · 228 Contact Hours · '+esc(S.batch.name)+'</div>'+
    '<div class="n">'+esc(p.full_name)+'</div>'+
-   '<div class="t">has completed the GrowUp AI training programme covering AI essentials, AI productivity tools, and AI-assisted freelancing practice.</div>'+
-   '<div class="st"><div><b>'+s.done+' / '+TOTAL+'</b>days completed</div><div><b>'+s.comp+'</b>job sheets competent</div><div><b>'+(s.quiz==null?'—':s.quiz+'%')+'</b>average quiz score</div><div><b>'+(s.att==null?'—':s.att+'%')+'</b>attendance</div></div>'+
-   '<div class="sg"><div>Md Biplob<br>Trainer, GrowUp AI</div><div>Date: '+date+'</div></div></div></div></body></html>');
+   '<div class="t">has completed the GrowUp AI training programme covering AI essentials, AI productivity tools, and AI-assisted freelancing practice.<div class="bn">সফলভাবে GrowUp AI প্রশিক্ষণ সম্পন্ন করেছেন — AI মূলনীতি, AI প্রোডাক্টিভিটি টুল ও AI-সহায়ক ফ্রিল্যান্সিং অনুশীলন।</div></div>'+
+   '<div class="st"><div><b>'+s.done+' / '+TOTAL+'</b>days completed · দিন সম্পন্ন</div><div><b>'+s.comp+'</b>job sheets competent · Competent জব শিট</div><div><b>'+(s.quiz==null?'—':s.quiz+'%')+'</b>average quiz score · কুইজ গড়</div><div><b>'+(s.att==null?'—':s.att+'%')+'</b>attendance · উপস্থিতি</div></div>'+
+   '<div class="sg"><div>Md Biplob<br>Trainer · প্রশিক্ষক, GrowUp AI</div><div>Date · তারিখ: '+date+'</div></div></div></div></body></html>');
   w.document.close();
 }
 
@@ -171,7 +171,7 @@ document.addEventListener('click',function(e){
   if(t.dataset.tab){ e.preventDefault(); S.tab=t.dataset.tab; render(); return; }
   var a=t.dataset.a, id=t.dataset.id; if(t.tagName==='A') e.preventDefault();
   if(a==='out') db.auth.signOut().then(function(){ location.href='./'; });
-  else if(a==='reload') loadBatch().then(function(){toast('↻ হালনাগাদ');});
+  else if(a==='reload') loadBatch().then(function(){toast('↻ হালনাগাদ · Updated');});
   else if(a==='csv') csv();
   else if(a==='detail') detail(id);
   else if(a==='cert') cert(id);
@@ -182,14 +182,14 @@ document.addEventListener('click',function(e){
     mark(S.people.filter(function(p){return !have[p.id];}).map(function(p){return p.id;}),'present'); }
   else if(a==='rv'){ var fb=document.getElementById('fb-'+id);
     db.from('submissions').update({status:t.dataset.s,feedback:fb?fb.value.trim():''}).eq('id',id).select().single().then(function(r){
-      if(fail(r)) return; S.subs=S.subs.map(function(s){return s.id===r.data.id?r.data:s;}); toast('✅ রিভিউ সংরক্ষিত'); render(); }); }
+      if(fail(r)) return; S.subs=S.subs.map(function(s){return s.id===r.data.id?r.data:s;}); toast('✅ রিভিউ সংরক্ষিত · Review saved'); render(); }); }
   else if(a==='bsave'){ var g=function(i){return document.getElementById(i);};
     db.from('batches').update({name:g('bs-name').value.trim(),join_code:g('bs-code').value.trim().toUpperCase(),start_date:g('bs-start').value||null,
       unlocked_through:parseInt(g('bs-ul').value,10),active:g('bs-active').checked}).eq('id',S.batch.id).then(function(r){
-      if(fail(r)) return; toast('✅ সংরক্ষিত'); loadBatches().then(render); }); }
+      if(fail(r)) return; toast('✅ সংরক্ষিত · Saved'); loadBatches().then(render); }); }
   else if(a==='bnew'){ var n=document.getElementById('nb-name').value.trim(), c=document.getElementById('nb-code').value.trim().toUpperCase();
-    if(!n||!c){ toast('নাম ও কোড দুটোই দিন'); return; }
-    db.from('batches').insert({name:n,join_code:c}).select().single().then(function(r){ if(fail(r)) return; S.batch=r.data; loadBatches().then(loadBatch); toast('✅ ব্যাচ তৈরি হয়েছে'); }); }
+    if(!n||!c){ toast('নাম ও কোড দুটোই দিন · Enter name and code'); return; }
+    db.from('batches').insert({name:n,join_code:c}).select().single().then(function(r){ if(fail(r)) return; S.batch=r.data; loadBatches().then(loadBatch); toast('✅ ব্যাচ তৈরি হয়েছে · Batch created'); }); }
 });
 document.addEventListener('change',function(e){
   if(e.target.id==='tr-bsel'){ S.batch=S.batches.filter(function(b){return b.id===e.target.value;})[0]; loadBatch(); }

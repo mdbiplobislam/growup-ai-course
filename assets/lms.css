@@ -92,3 +92,15 @@ body.lms-trainee .ls-teach{display:none !important;}
 #lms-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#1f2340;color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px;z-index:3000;transition:.25s;pointer-events:none;}
 #lms-toast.show{opacity:1;transform:translate(-50%,0);}
 @media print{#lms-user,.lms-panel,#lms-home{display:none !important;}}
+
+/* bilingual: English line under Bangla */
+.en{display:block;font-size:.82em;font-weight:500;color:#7a7f96;margin-top:2px;letter-spacing:0;text-transform:none;}
+h2 .en,.lp-head .en{display:inline;margin-left:6px;font-size:.62em;}
+.lms-lockwall h2 .en{display:block;margin:6px 0 0;font-size:.6em;}
+.lg-btn .en{color:#fff;}
+
+/* bilingual: English line under Bangla */
+.en{display:block;font-size:.82em;font-weight:500;color:#7a7f96;margin-top:2px;letter-spacing:0;text-transform:none;}
+h2 .en,.lp-head .en{display:inline;margin-left:6px;font-size:.62em;}
+.lms-lockwall h2 .en{display:block;margin:6px 0 0;font-size:.6em;}
+.lg-btn .en{color:#fff;}

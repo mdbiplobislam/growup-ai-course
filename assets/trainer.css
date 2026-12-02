@@ -55,3 +55,4 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hind Sili
 .dc.competent{box-shadow:inset 0 -4px 0 #14a800}.dc.pending{box-shadow:inset 0 -4px 0 #f0a13d}.dc.not_yet_competent{box-shadow:inset 0 -4px 0 #e35d8a}
 .legend .dc{height:20px;min-width:20px;margin:0 3px 0 10px;font-size:10px;}
 @media (max-width:700px){.tr-main,.tr-top,.tr-tabs{padding-left:14px;padding-right:14px}.dgrid{grid-template-columns:repeat(5,1fr)}}
+.tr-msg .en,.tr-empty .en{display:block;margin-top:6px;color:#7a7f96;font-size:.9em;}
