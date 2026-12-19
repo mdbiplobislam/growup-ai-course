@@ -1,3 +1,9 @@
+/* lms.css reads the app's colour tokens. The trainer dashboard does not load app.css,
+   so it gets the light set here. */
+:root{--bg:#F5F5FB;--surface:#FFFFFF;--card-bg:#FFFFFF;--surface2:#F0EFFA;--border:rgba(70,60,190,.17);--border-strong:rgba(70,60,190,.4);
+  --hover:rgba(90,80,230,.09);--text:#17172E;--text-light:#50507A;--indigo:#5248E0;--indigo-light:#4A40D6;--idim:rgba(82,72,224,.1);
+  --amber:#A86200;--adim:rgba(230,150,30,.12);--teal:#0B8078;--red:#CC3434;--rdim:rgba(220,60,60,.08);--green:#177A33;--gdim:rgba(30,150,60,.1);
+  --shadow:0 10px 30px -20px rgba(30,30,80,.35);}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hind Siliguri","Noto Sans Bengali",Arial,sans-serif;background:#f6f7fb;color:#37352f;}
 .tr-loading,.tr-msg{padding:60px;text-align:center;font-size:15px;}
 .tr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 28px;background:#fff;border-bottom:1px solid #e6e8f0;position:sticky;top:0;z-index:5;}
