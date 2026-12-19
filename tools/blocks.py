@@ -146,6 +146,37 @@ def oops(t):
     return f'<div class="oops"><b>যা প্রায়ই ভুল হয়:</b> {t}</div>'
 
 
+# ---------------------------------------------------------------------- flow markers (Day 10 onward)
+
+def phase(kind, text):
+    """Divider that tells trainer and learner which mode the next blocks are in: 'theory' or 'practice'."""
+    ic, lab = {'theory': ('📘', 'তত্ত্ব — বুঝুন'), 'practice': ('🛠️', 'হাতে-কলমে — করুন')}[kind]
+    return (f'<div class="ls-phase {kind}"><span class="ph-tag"><span aria-hidden="true">{ic}</span>{lab}</span>'
+            f'<span class="ph-tx">{text}</span></div>')
+
+
+def market(items):
+    """Where this section's skill earns: [(lane, text)]. Lane colours match lanes() / LANE_COLORS."""
+    li = ''.join(f'<li><b style="--lc:{LANE_COLORS[l]}">{l}:</b> {t}</li>' for l, t in items)
+    return (f'<div class="ls-market"><div class="mk-h">💼 বাজারে এই অংশটা কোথায় কাজে লাগে</div>'
+            f'<ul>{li}</ul></div>')
+
+
+def chat(title, turns, note=''):
+    """A prompt-and-answer exchange shown as chat bubbles.
+
+    turns: [('u' | 'ai', html)]. Write the AI turn yourself as a model answer and say so in the
+    title or note — never present it as a real tool's output. Use <pre> inside a turn for a prompt
+    that should keep its line breaks.
+    """
+    who = {'u': ('🧑', 'আপনি'), 'ai': ('🤖', 'AI')}
+    ms = ''.join(f'<div class="msg {r}"><div class="av" aria-hidden="true">{who[r][0]}</div>'
+                 f'<div class="bub"><span class="who">{who[r][1]}</span>{h}</div></div>' for r, h in turns)
+    n = f'<div class="ch-note">{note}</div>' if note else ''
+    return (f'<div class="ls ls-chat"><div class="ch-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>'
+            f'<span class="ttl">💬 {title}</span></div><div class="ch-body">{ms}</div>{n}</div>')
+
+
 # ---------------------------------------------------------------------- doing
 
 def try_it(title, task, sol):

@@ -354,7 +354,8 @@ function secOp(a,s,key){
 /* ---------- settings ---------- */
 function applySettings(){
   var s=DB.settings;
-  document.body.classList.toggle('theme-dark',s.theme==='dark');
+  document.body.classList.remove('theme-dark');
+  document.body.classList.toggle('look-light',s.look==='light');
   document.body.classList.remove('fs-s','fs-l');
   if(s.font==='s')document.body.classList.add('fs-s');
   if(s.font==='l')document.body.classList.add('fs-l');
@@ -365,7 +366,7 @@ function openSettings(){
   var s=DB.settings;
   var seg=function(name,opts,cur){return '<div class="seg" data-set="'+name+'">'+opts.map(function(o){return '<button type="button" data-v="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'">'+o[1]+'</button>';}).join('')+'</div>';};
   openModal('⚙️ কাস্টমাইজেশন',
-    '<div class="set-row"><div><div class="lb">থিম</div><div class="sub">লাইট বা ডার্ক</div></div>'+seg('theme',[['light','☀️ লাইট'],['dark','🌙 ডার্ক']],s.theme)+'</div>'+
+    '<div class="set-row"><div><div class="lb">থিম</div><div class="sub">প্রজেক্টরে ডার্ক ভালো দেখায়; খুব আলো-ভরা ঘরে লাইট</div></div>'+seg('look',[['dark','🌙 ডার্ক'],['light','☀️ লাইট']],s.look||'dark')+'</div>'+
     '<div class="set-row"><div><div class="lb">লেখার আকার</div><div class="sub">পড়ার সুবিধামতো</div></div>'+seg('font',[['s','ছোট'],['m','মাঝারি'],['l','বড়']],s.font)+'</div>'+
     '<div class="set-row"><div><div class="lb">পেজের প্রস্থ</div><div class="sub">সরু বা চওড়া</div></div>'+seg('width',[['normal','সরু'],['wide','চওড়া']],s.width)+'</div>'+
     '<div class="set-row"><div><div class="lb">মূল রঙ</div><div class="sub">বাটন ও হাইলাইট</div></div>'+colorPicker(s.accent)+'</div>',
