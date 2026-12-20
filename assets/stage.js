@@ -100,10 +100,19 @@
   window.addEventListener('nav-ready',addButton);
   /* cms.js wraps showDay on DOMContentLoaded and splits the page into sections after the day
      renders. Wrap after it (our listener is registered later), so headers are decorated last. */
+  /* wide tables scroll inside their own box on a phone instead of pushing the whole page sideways */
+  function wrapTables(page){
+    page.querySelectorAll('table').forEach(function(t){
+      var p=t.parentNode; if(!p||p.classList.contains('tbl-scroll')) return;
+      for(var a=p;a&&a!==page;a=a.parentNode){ if(a.classList&&(a.classList.contains('tr-scroll')||a.classList.contains('tbl-scroll'))) return; }
+      var w=document.createElement('div'); w.className='tbl-scroll'; w.tabIndex=0; w.setAttribute('role','region'); w.setAttribute('aria-label','টেবিল');
+      p.insertBefore(w,t); w.appendChild(t);
+    });
+  }
   function afterDay(){
     addButton();
     var page=document.querySelector('.day-page.active');
-    if(page) decorate(page);
+    if(page){ decorate(page); wrapTables(page); }
     buildRail();
   }
   function hook(){

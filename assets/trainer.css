@@ -62,3 +62,13 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hind Sili
 .legend .dc{height:20px;min-width:20px;margin:0 3px 0 10px;font-size:10px;}
 @media (max-width:700px){.tr-main,.tr-top,.tr-tabs{padding-left:14px;padding-right:14px}.dgrid{grid-template-columns:repeat(5,1fr)}}
 .tr-msg .en,.tr-empty .en{display:block;margin-top:6px;color:#7a7f96;font-size:.9em;}
+
+/* phone fixes (Dec 2026): header controls wrap instead of running off the screen */
+.tr-batch{flex-wrap:wrap;}
+@media (max-width:700px){
+  .tr-top{padding:12px 14px;}
+  .tr-brand span{display:block;margin-left:0;}
+  .tr-tabs{padding:6px 10px 0;}
+  .tr-main{padding:16px 12px 50px;}
+  .dgrid{grid-template-columns:repeat(5,1fr);}
+}

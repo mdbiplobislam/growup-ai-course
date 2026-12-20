@@ -42,7 +42,7 @@ assets/lms-config.js   Supabase URL ও publishable key (পাবলিক ক�
 assets/lms.js          লগইন/সাইন-আপ, দিন সম্পন্ন, কুইজ স্কোর সংরক্ষণ, Job Sheet জমা, হোম ড্যাশবোর্ড
 assets/lms.css         LMS-এর স্টাইল
 trainer.html           ট্রেইনার ড্যাশবোর্ড — রোস্টার, উপস্থিতি, রিভিউ, CSV, সার্টিফিকেট, ব্যাচ সেটিংস
-assets/vendor/         supabase-js 2.120.0 (CDN ছাড়াই চলে)
+assets/vendor/         supabase-js 2.120.0 ও marked 12.0.2 (CDN ছাড়াই চলে)
 ```
 
 - শিক্ষার্থী সাইন-আপে **ব্যাচ কোড** দেয় (Batch 01: `GROWUP-B01`) — ভুল কোডে রোস্টারে ঢোকে না।
