@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 827" width="600" height="827" role="img" aria-label="চারটা স্তর একটার ভেতরে আরেকটা: সবচেয়ে বাইরে Artificial Intelligence, তার ভেতরে Machine Learning, তার ভেতরে Deep Learning, আর সবচেয়ে ভেতরে Generative AI।" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Bangla Sangam MN','Vrinda',sans-serif">
+<title>চারটা স্তর একটার ভেতরে আরেকটা: সবচেয়ে বাইরে Artificial Intelligence, তার ভেতরে Machine Learning, তার ভেতরে Deep Learning, আর সবচেয়ে ভেতরে Generative AI।</title>
+<rect x="0" y="0" width="600" height="827" rx="20" fill="#ffffff"/>
+<text x="28.0" y="62.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">AI-এর চারটা স্তর — একটার ভেতরে</text>
+<text x="28.0" y="106.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">আরেকটা</text>
+<text x="28.0" y="146.0" font-size="23" font-weight="500" fill="#4a5163" text-anchor="start">রাশিয়ান পুতুলের মতো: প্রতিটা ভেতরেরটা বাইরেরটার</text>
+<text x="28.0" y="178.0" font-size="23" font-weight="500" fill="#4a5163" text-anchor="start">একটা অংশ</text>
+<rect x="28" y="216.0" width="544" height="583.6" rx="22" fill="#3a78f2" fill-opacity="0.10" stroke="#3a78f2" stroke-width="2.5"/>
+<text x="48.0" y="258.0" font-size="26" font-weight="800" fill="#3a78f2" text-anchor="start">Artificial Intelligence</text>
+<text x="48.0" y="293.8" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">যেকোনো সিস্টেম যা বুদ্ধিমান আচরণ করে — নিয়ম মেনেও</text>
+<text x="48.0" y="324.6" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">হতে পারে। উদাহরণ: পুরনো দাবা প্রোগ্রাম</text>
+<rect x="54" y="347.4" width="492" height="434.2" rx="20" fill="#8a55e0" fill-opacity="0.10" stroke="#8a55e0" stroke-width="2.5"/>
+<text x="74.0" y="389.4" font-size="26" font-weight="800" fill="#8a55e0" text-anchor="start">Machine Learning</text>
+<text x="74.0" y="425.2" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">নিয়ম হাতে লেখা হয় না, ডেটা থেকে নিজে শেখে।</text>
+<text x="74.0" y="456.0" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">উদাহরণ: স্প্যাম ফিল্টার</text>
+<rect x="80" y="478.8" width="440" height="284.8" rx="18" fill="#1f9e83" fill-opacity="0.10" stroke="#1f9e83" stroke-width="2.5"/>
+<text x="100.0" y="520.8" font-size="26" font-weight="800" fill="#1f9e83" text-anchor="start">Deep Learning</text>
+<text x="100.0" y="556.6" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">স্তরে স্তরে সাজানো নিউরাল নেটওয়ার্ক।</text>
+<text x="100.0" y="587.4" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">উদাহরণ: ছবি চেনা</text>
+<rect x="106" y="610.2" width="388" height="135.4" rx="16" fill="#d6457a" fill-opacity="0.10" stroke="#d6457a" stroke-width="2.5"/>
+<text x="126.0" y="652.2" font-size="26" font-weight="800" fill="#d6457a" text-anchor="start">Generative AI</text>
+<text x="126.0" y="688.0" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">নতুন কিছু তৈরি করে — লেখা, ছবি,</text>
+<text x="126.0" y="718.8" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">কণ্ঠ, কোড। উদাহরণ: ChatGPT</text>
+</svg>

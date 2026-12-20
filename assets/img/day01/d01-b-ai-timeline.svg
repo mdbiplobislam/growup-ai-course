@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 909" width="600" height="909" role="img" aria-label="AI-এর ইতিহাসের সময়রেখা: ১৯৫০ Turing-এর প্রশ্ন, ১৯৫৬ Dartmouth-এ নামকরণ, ১৯৯৭ Deep Blue, ২০১১ Watson ও Siri, ২০১২ AlexNet, ২০১৭ Transformer, ২০২২ ChatGPT।" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Bangla Sangam MN','Vrinda',sans-serif">
+<title>AI-এর ইতিহাসের সময়রেখা: ১৯৫০ Turing-এর প্রশ্ন, ১৯৫৬ Dartmouth-এ নামকরণ, ১৯৯৭ Deep Blue, ২০১১ Watson ও Siri, ২০১২ AlexNet, ২০১৭ Transformer, ২০২২ ChatGPT।</title>
+<rect x="0" y="0" width="600" height="909" rx="20" fill="#ffffff"/>
+<text x="28.0" y="62.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">AI-এর ৭৫ বছর — সাতটা মোড়</text>
+<text x="28.0" y="102.0" font-size="23" font-weight="500" fill="#4a5163" text-anchor="start">ধারণা পুরনো, ডেটা ও কম্পিউটিং শক্তি নতুন</text>
+<circle cx="90" cy="160" r="11" fill="#3a78f2"/>
+<text x="68.0" y="168.0" font-size="22" font-weight="800" fill="#3a78f2" text-anchor="end">১৯৫০</text>
+<text x="124.0" y="168.0" font-size="25" font-weight="800" fill="#1f2430" text-anchor="start">Alan Turing-এর প্রশ্ন</text>
+<text x="124.0" y="202.5" font-size="22" font-weight="500" fill="#4a5163" text-anchor="start">&quot;মেশিন কি ভাবতে পারে?&quot; — Turing Test</text>
+<circle cx="90" cy="261.3" r="11" fill="#3a78f2"/>
+<text x="68.0" y="269.3" font-size="22" font-weight="800" fill="#3a78f2" text-anchor="end">১৯৫৬</text>
+<text x="124.0" y="269.3" font-size="25" font-weight="800" fill="#1f2430" text-anchor="start">&quot;Artificial Intelligence&quot; নামটা</text>
+<text x="124.0" y="301.8" font-size="25" font-weight="800" fill="#1f2430" text-anchor="start">এল</text>
+<text x="124.0" y="336.3" font-size="22" font-weight="500" fill="#4a5163" text-anchor="start">Dartmouth College-এর সম্মেলন</text>
+<circle cx="90" cy="395.1" r="11" fill="#8a55e0"/>
+<text x="68.0" y="403.1" font-size="22" font-weight="800" fill="#8a55e0" text-anchor="end">১৯৯৭</text>
+<text x="124.0" y="403.1" font-size="25" font-weight="800" fill="#1f2430" text-anchor="start">Deep Blue দাবায় Kasparov-কে হারাল</text>
+<text x="124.0" y="437.6" font-size="22" font-weight="500" fill="#4a5163" text-anchor="start">শক্তির জয়, শেখার নয়</text>
+<circle cx="90" cy="496.40000000000003" r="11" fill="#8a55e0"/>
+<text x="68.0" y="504.4" font-size="22" font-weight="800" fill="#8a55e0" text-anchor="end">২০১১</text>
+<text x="124.0" y="504.4" font-size="25" font-weight="800" fill="#1f2430" text-anchor="start">IBM Watson ও Apple Siri</text>
+<text x="124.0" y="538.9" font-size="22" font-weight="500" fill="#4a5163" text-anchor="start">মেশিন ভাষা বুঝতে শুরু করল</text>
+<circle cx="90" cy="597.7" r="11" fill="#1f9e83"/>
+<text x="68.0" y="605.7" font-size="22" font-weight="800" fill="#1f9e83" text-anchor="end">২০১২</text>
+<text x="124.0" y="605.7" font-size="25" font-weight="800" fill="#1f2430" text-anchor="start">AlexNet — আধুনিক AI-এর জন্ম</text>
+<text x="124.0" y="640.2" font-size="22" font-weight="500" fill="#4a5163" text-anchor="start">বিপুল ডেটা + GPU + নতুন কৌশল</text>
+<circle cx="90" cy="699.0" r="11" fill="#1f9e83"/>
+<text x="68.0" y="707.0" font-size="22" font-weight="800" fill="#1f9e83" text-anchor="end">২০১৭</text>
+<text x="124.0" y="707.0" font-size="25" font-weight="800" fill="#1f2430" text-anchor="start">&quot;Attention Is All You Need&quot;</text>
+<text x="124.0" y="741.5" font-size="22" font-weight="500" fill="#4a5163" text-anchor="start">Transformer — GPT-র &quot;T&quot;</text>
+<circle cx="90" cy="800.3" r="11" fill="#d6457a"/>
+<text x="68.0" y="808.3" font-size="22" font-weight="800" fill="#d6457a" text-anchor="end">২০২২</text>
+<text x="124.0" y="808.3" font-size="25" font-weight="800" fill="#1f2430" text-anchor="start">ChatGPT সবার হাতে</text>
+<text x="124.0" y="842.8" font-size="22" font-weight="500" fill="#4a5163" text-anchor="start">দুই মাসে ১০ কোটি ব্যবহারকারী</text>
+<line x1="90" y1="160" x2="90" y2="800.3" stroke="#c9d0dd" stroke-width="4"/>
+<circle cx="90" cy="160" r="11" fill="#3a78f2" stroke="#fff" stroke-width="3"/>
+<circle cx="90" cy="261.3" r="11" fill="#3a78f2" stroke="#fff" stroke-width="3"/>
+<circle cx="90" cy="395.1" r="11" fill="#8a55e0" stroke="#fff" stroke-width="3"/>
+<circle cx="90" cy="496.40000000000003" r="11" fill="#8a55e0" stroke="#fff" stroke-width="3"/>
+<circle cx="90" cy="597.7" r="11" fill="#1f9e83" stroke="#fff" stroke-width="3"/>
+<circle cx="90" cy="699.0" r="11" fill="#1f9e83" stroke="#fff" stroke-width="3"/>
+<circle cx="90" cy="800.3" r="11" fill="#d6457a" stroke="#fff" stroke-width="3"/>
+</svg>
