@@ -463,3 +463,10 @@ body.ed-mode .cb-ctrls{display:flex;}
 }
 /* reference list note under each day */
 .gu-refnote{font-size:0.862rem;color:var(--text-light);}
+/* self-check questions: tap to reveal the answer */
+details.gu-quiz{border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--surface);}
+details.gu-quiz summary{cursor:pointer;font-weight:600;line-height:1.5;}
+details.gu-quiz[open] summary{margin-bottom:6px;}
+details.gu-quiz p{margin:0;color:var(--text-light);}
+/* worked-example text (a sample gig description): wraps on phones instead of scrolling */
+.gu-sample{background:var(--surface2);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin:10px 0 16px;font-size:0.95rem;line-height:1.6;overflow-wrap:anywhere;}
