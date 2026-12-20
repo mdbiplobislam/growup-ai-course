@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 667" width="600" height="667" role="img" aria-label="৬০-৩০-১০ রঙের নিয়ম: ৬০% প্রধান রঙ ব্যাকগ্রাউন্ডে, ৩০% সহায়ক রঙ বড় ব্লকে, ১০% উচ্চারণ রঙ বোতাম বা CTA-তে।" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Bangla Sangam MN','Vrinda',sans-serif">
+<title>৬০-৩০-১০ রঙের নিয়ম: ৬০% প্রধান রঙ ব্যাকগ্রাউন্ডে, ৩০% সহায়ক রঙ বড় ব্লকে, ১০% উচ্চারণ রঙ বোতাম বা CTA-তে।</title>
+<rect x="0" y="0" width="600" height="667" rx="20" fill="#ffffff"/>
+<text x="28.0" y="62.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">৬০-৩০-১০ রঙের নিয়ম</text>
+<text x="28.0" y="102.0" font-size="23" font-weight="500" fill="#4a5163" text-anchor="start">এই অনুপাত মানলে ডিজাইন নিজে থেকেই ভারসাম্যপূর্ণ</text>
+<text x="28.0" y="134.0" font-size="23" font-weight="500" fill="#4a5163" text-anchor="start">দেখায়</text>
+<rect x="28.0" y="176" width="326.4" height="84" fill="#5b6b86"/>
+<text x="191.2" y="229.0" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle">৬০%</text>
+<rect x="354.4" y="176" width="163.2" height="84" fill="#3a78f2"/>
+<text x="436.0" y="229.0" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle">৩০%</text>
+<rect x="517.6" y="176" width="54.4" height="84" fill="#d9821a"/>
+<rect x="28" y="176" width="544" height="84" rx="14" fill="none" stroke="#ffffff" stroke-width="6"/>
+<rect x="28" y="282" width="544" height="109.7" rx="16" fill="#5b6b86" fill-opacity="0.09" stroke="#5b6b86" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="298" width="63.312000000000005" height="46" rx="23" fill="#5b6b86"/>
+<text x="77.7" y="329.0" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">৬০%</text>
+<text x="123.3" y="325.6" font-size="27" font-weight="800" fill="#5b6b86" text-anchor="start">প্রধান রঙ</text>
+<text x="123.3" y="367.3" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">সাধারণত ব্যাকগ্রাউন্ড, প্রায়ই নিরপেক্ষ</text>
+<rect x="28" y="405.72" width="544" height="109.7" rx="16" fill="#3a78f2" fill-opacity="0.09" stroke="#3a78f2" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="421.72" width="63.312000000000005" height="46" rx="23" fill="#3a78f2"/>
+<text x="77.7" y="452.7" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">৩০%</text>
+<text x="123.3" y="449.4" font-size="27" font-weight="800" fill="#3a78f2" text-anchor="start">সহায়ক রঙ</text>
+<text x="123.3" y="491.0" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">বড় উপাদান ও ব্লক</text>
+<rect x="28" y="529.44" width="544" height="109.7" rx="16" fill="#d9821a" fill-opacity="0.09" stroke="#d9821a" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="545.44" width="63.312000000000005" height="46" rx="23" fill="#d9821a"/>
+<text x="77.7" y="576.4" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">১০%</text>
+<text x="123.3" y="573.1" font-size="27" font-weight="800" fill="#d9821a" text-anchor="start">উচ্চারণ রঙ</text>
+<text x="123.3" y="614.7" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">বোতাম ও CTA — যেদিকে চোখ টানতে চান</text>
+</svg>

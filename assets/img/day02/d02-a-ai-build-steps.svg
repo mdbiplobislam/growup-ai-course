@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1228" width="600" height="1228" role="img" aria-label="AI তৈরির ছয় ধাপ: সমস্যা নির্ধারণ, ডেটা সংগ্রহ, ডেটা প্রস্তুতি, প্রশিক্ষণ, মূল্যায়ন, বাস্তবায়ন ও নজরদারি। ধাপ ২ ও ৩-এ প্রায় ৮০% সময় যায়।" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Bangla Sangam MN','Vrinda',sans-serif">
+<title>AI তৈরির ছয় ধাপ: সমস্যা নির্ধারণ, ডেটা সংগ্রহ, ডেটা প্রস্তুতি, প্রশিক্ষণ, মূল্যায়ন, বাস্তবায়ন ও নজরদারি। ধাপ ২ ও ৩-এ প্রায় ৮০% সময় যায়।</title>
+<rect x="0" y="0" width="600" height="1228" rx="20" fill="#ffffff"/>
+<text x="28.0" y="62.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">একটা AI কীভাবে তৈরি হয় — ছয় ধাপ</text>
+<rect x="28" y="112" width="544" height="143.8" rx="16" fill="#3a78f2" fill-opacity="0.09" stroke="#3a78f2" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="128" width="52" height="46" rx="23" fill="#3a78f2"/>
+<text x="72.0" y="159.0" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+<text x="112.0" y="155.7" font-size="27" font-weight="800" fill="#3a78f2" text-anchor="start">Problem Definition</text>
+<text x="112.0" y="197.3" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">ঠিক কোন সমস্যা? &quot;৪ ঘণ্টা থেকে ৩০ মিনিটে&quot;</text>
+<text x="112.0" y="231.4" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">— এমন মাপা লক্ষ্য</text>
+<line x1="300.0" y1="259.8" x2="300.0" y2="275.8" stroke="#9aa3b5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M291.0,273.8 L300.0,285.8 L309.0,273.8 Z" fill="#9aa3b5"/>
+<rect x="28" y="289.8" width="544" height="143.8" rx="16" fill="#d9821a" fill-opacity="0.09" stroke="#d9821a" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="305.8" width="52" height="46" rx="23" fill="#d9821a"/>
+<text x="72.0" y="336.8" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+<text x="112.0" y="333.4" font-size="27" font-weight="800" fill="#d9821a" text-anchor="start">Data Collection</text>
+<rect x="439.29200000000003" y="303.8" width="114.708" height="34" rx="17" fill="#d9821a" fill-opacity="0.18"/>
+<text x="496.6" y="326.8" font-size="20" font-weight="700" fill="#d9821a" text-anchor="middle">~৮০% সময়</text>
+<text x="112.0" y="375.1" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">প্রাসঙ্গিক তথ্য জোগাড় — বেশিরভাগ প্রকল্প</text>
+<text x="112.0" y="409.2" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">এখানেই আটকায়</text>
+<line x1="300.0" y1="437.6" x2="300.0" y2="453.6" stroke="#9aa3b5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M291.0,451.6 L300.0,463.6 L309.0,451.6 Z" fill="#9aa3b5"/>
+<rect x="28" y="467.6" width="544" height="143.8" rx="16" fill="#d9821a" fill-opacity="0.09" stroke="#d9821a" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="483.6" width="52" height="46" rx="23" fill="#d9821a"/>
+<text x="72.0" y="514.6" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+<text x="112.0" y="511.2" font-size="27" font-weight="800" fill="#d9821a" text-anchor="start">Data Preparation</text>
+<rect x="439.29200000000003" y="481.6" width="114.708" height="34" rx="17" fill="#d9821a" fill-opacity="0.18"/>
+<text x="496.6" y="504.6" font-size="20" font-weight="700" fill="#d9821a" text-anchor="middle">~৮০% সময়</text>
+<text x="112.0" y="552.9" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">পরিষ্কার করা, ভুল সরানো, একরূপ করা,</text>
+<text x="112.0" y="587.0" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">লেবেল দেওয়া</text>
+<line x1="300.0" y1="615.4000000000001" x2="300.0" y2="631.4000000000001" stroke="#9aa3b5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M291.0,629.4000000000001 L300.0,641.4000000000001 L309.0,629.4000000000001 Z" fill="#9aa3b5"/>
+<rect x="28" y="645.4000000000001" width="544" height="143.8" rx="16" fill="#8a55e0" fill-opacity="0.09" stroke="#8a55e0" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="661.4000000000001" width="52" height="46" rx="23" fill="#8a55e0"/>
+<text x="72.0" y="692.4" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+<text x="112.0" y="689.1" font-size="27" font-weight="800" fill="#8a55e0" text-anchor="start">Model Training</text>
+<text x="112.0" y="730.7" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">ডেটা দিয়ে মডেল শেখানো — সময় ও শক্তি</text>
+<text x="112.0" y="764.8" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">লাগে</text>
+<line x1="300.0" y1="793.2" x2="300.0" y2="809.2" stroke="#9aa3b5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M291.0,807.2 L300.0,819.2 L309.0,807.2 Z" fill="#9aa3b5"/>
+<rect x="28" y="823.2" width="544" height="109.7" rx="16" fill="#1f9e83" fill-opacity="0.09" stroke="#1f9e83" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="839.2" width="52" height="46" rx="23" fill="#1f9e83"/>
+<text x="72.0" y="870.2" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">5</text>
+<text x="112.0" y="866.9" font-size="27" font-weight="800" fill="#1f9e83" text-anchor="start">Evaluation</text>
+<text x="112.0" y="908.5" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">মডেল আগে দেখেনি এমন ডেটা দিয়ে মাপা</text>
+<line x1="300.0" y1="936.9200000000001" x2="300.0" y2="952.9200000000001" stroke="#9aa3b5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M291.0,950.9200000000001 L300.0,962.9200000000001 L309.0,950.9200000000001 Z" fill="#9aa3b5"/>
+<rect x="28" y="966.9200000000001" width="544" height="109.7" rx="16" fill="#2e8b2e" fill-opacity="0.09" stroke="#2e8b2e" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="982.9200000000001" width="52" height="46" rx="23" fill="#2e8b2e"/>
+<text x="72.0" y="1013.9" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">6</text>
+<text x="112.0" y="1010.6" font-size="27" font-weight="800" fill="#2e8b2e" text-anchor="start">Deployment &amp; Monitoring</text>
+<text x="112.0" y="1052.2" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">চালু করা, আর চালুর পরেও নজর রাখা</text>
+<rect x="28" y="1098.64" width="544" height="102.2" rx="16" fill="#2b3a67"/>
+<text x="52.0" y="1140.6" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">Garbage in, garbage out — আবর্জনা ঢোকালে</text>
+<text x="52.0" y="1174.7" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">আবর্জনাই বেরোবে</text>
+</svg>

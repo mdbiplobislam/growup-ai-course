@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 774" width="600" height="774" role="img" aria-label="Reinforcement Learning-এর চক্র: Agent একটা Action নেয়, Environment-এ ফল হয়, Reward বা Penalty আসে, Agent শেখে এবং আবার Action নেয়।" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Bangla Sangam MN','Vrinda',sans-serif">
+<title>Reinforcement Learning-এর চক্র: Agent একটা Action নেয়, Environment-এ ফল হয়, Reward বা Penalty আসে, Agent শেখে এবং আবার Action নেয়।</title>
+<rect x="0" y="0" width="600" height="774" rx="20" fill="#ffffff"/>
+<text x="28.0" y="62.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">Reinforcement Learning —</text>
+<text x="28.0" y="106.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">চেষ্টা, ফল, শেখা</text>
+<text x="28.0" y="146.0" font-size="23" font-weight="500" fill="#4a5163" text-anchor="start">উদাহরণ: গেম খেলা AI, রোবটের হাঁটা, ChatGPT-র</text>
+<text x="28.0" y="178.0" font-size="23" font-weight="500" fill="#4a5163" text-anchor="start">RLHF</text>
+<circle cx="300.0" cy="476" r="190" fill="none" stroke="#c9d0dd" stroke-width="4" stroke-dasharray="2 0"/>
+<path d="M443.5,350.8 L435.1,328.2 L420.9,342.4 Z" fill="#8f99ad"/>
+<path d="M425.2,619.5 L447.8,611.1 L433.6,596.9 Z" fill="#8f99ad"/>
+<path d="M156.5,601.2 L164.9,623.8 L179.1,609.6 Z" fill="#8f99ad"/>
+<path d="M174.8,332.5 L152.2,340.9 L166.4,355.1 Z" fill="#8f99ad"/>
+<rect x="195.0" y="243.5" width="210" height="85.0" rx="14" fill="#ffffff" stroke="#3a78f2" stroke-width="2.5"/>
+<rect x="195.0" y="243.5" width="210" height="85.0" rx="14" fill="#3a78f2" fill-opacity="0.10"/>
+<text x="300.0" y="279.5" font-size="24" font-weight="800" fill="#3a78f2" text-anchor="middle">Agent</text>
+<text x="300.0" y="307.5" font-size="20" font-weight="500" fill="#1f2430" text-anchor="middle">যে শিখছে</text>
+<rect x="382.0" y="433.5" width="210" height="85.0" rx="14" fill="#ffffff" stroke="#8a55e0" stroke-width="2.5"/>
+<rect x="382.0" y="433.5" width="210" height="85.0" rx="14" fill="#8a55e0" fill-opacity="0.10"/>
+<text x="487.0" y="469.5" font-size="24" font-weight="800" fill="#8a55e0" text-anchor="middle">Action</text>
+<text x="487.0" y="497.5" font-size="20" font-weight="500" fill="#1f2430" text-anchor="middle">একটা কাজ করে</text>
+<rect x="195.0" y="623.5" width="210" height="85.0" rx="14" fill="#ffffff" stroke="#1f9e83" stroke-width="2.5"/>
+<rect x="195.0" y="623.5" width="210" height="85.0" rx="14" fill="#1f9e83" fill-opacity="0.10"/>
+<text x="300.0" y="659.5" font-size="24" font-weight="800" fill="#1f9e83" text-anchor="middle">Environment</text>
+<text x="300.0" y="687.5" font-size="20" font-weight="500" fill="#1f2430" text-anchor="middle">পরিবেশে ফল হয়</text>
+<rect x="8.0" y="418.5" width="210" height="115.0" rx="14" fill="#ffffff" stroke="#d9821a" stroke-width="2.5"/>
+<rect x="8.0" y="418.5" width="210" height="115.0" rx="14" fill="#d9821a" fill-opacity="0.10"/>
+<text x="113.0" y="454.5" font-size="24" font-weight="800" fill="#d9821a" text-anchor="middle">Reward /</text>
+<text x="113.0" y="484.5" font-size="24" font-weight="800" fill="#d9821a" text-anchor="middle">Penalty</text>
+<text x="113.0" y="512.5" font-size="20" font-weight="500" fill="#1f2430" text-anchor="middle">পুরস্কার বা শাস্তি</text>
+<text x="300.0" y="468.0" font-size="24" font-weight="700" fill="#4a5163" text-anchor="middle">সাইকেল শেখার</text>
+<text x="300.0" y="500.0" font-size="24" font-weight="700" fill="#4a5163" text-anchor="middle">মতো</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 795" width="600" height="795" role="img" aria-label="বিক্রয় ফানেলের পাঁচ ধাপ উপর থেকে নিচে: Awareness, Interest, Consideration, Purchase, Retention। উপরে অনেক মানুষ, নিচে কম।" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Bangla Sangam MN','Vrinda',sans-serif">
+<title>বিক্রয় ফানেলের পাঁচ ধাপ উপর থেকে নিচে: Awareness, Interest, Consideration, Purchase, Retention। উপরে অনেক মানুষ, নিচে কম।</title>
+<rect x="0" y="0" width="600" height="795" rx="20" fill="#ffffff"/>
+<text x="28.0" y="62.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">বিক্রয় ফানেল — অপরিচিত থেকে</text>
+<text x="28.0" y="106.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">নিয়মিত গ্রাহক</text>
+<text x="28.0" y="146.0" font-size="23" font-weight="500" fill="#4a5163" text-anchor="start">উপরে অনেক মানুষ ঢোকে, নিচে কম বেরোয়</text>
+<path d="M28.0,184 L572.0,184 L539.6,248 L60.4,248 Z" fill="#3a78f2"/>
+<text x="300.0" y="226.0" font-size="27" font-weight="800" fill="#ffffff" text-anchor="middle">Awareness</text>
+<text x="300.0" y="278.0" font-size="22" font-weight="500" fill="#1f2430" text-anchor="middle">&quot;আরে, এমন কিছু আছে?&quot; — সোশ্যাল কনটেন্ট, ব্লগ, বিজ্ঞাপন</text>
+<path d="M60.4,300.8 L539.6,300.8 L507.2,364.8 L92.8,364.8 Z" fill="#8a55e0"/>
+<text x="300.0" y="342.8" font-size="27" font-weight="800" fill="#ffffff" text-anchor="middle">Interest</text>
+<text x="300.0" y="394.8" font-size="22" font-weight="500" fill="#1f2430" text-anchor="middle">&quot;আমার কাজে লাগতে পারে&quot; — ইমেইল সিরিজ, ভিডিও</text>
+<path d="M92.8,417.6 L507.2,417.6 L474.8,481.6 L125.2,481.6 Z" fill="#1f9e83"/>
+<text x="300.0" y="459.6" font-size="27" font-weight="800" fill="#ffffff" text-anchor="middle">Consideration</text>
+<text x="300.0" y="511.6" font-size="22" font-weight="500" fill="#1f2430" text-anchor="middle">&quot;কার কাছ থেকে নেব?&quot; — কেস স্টাডি, FAQ, প্রশংসাপত্র</text>
+<path d="M125.2,534.4 L474.8,534.4 L442.4,598.4 L157.6,598.4 Z" fill="#d9821a"/>
+<text x="300.0" y="576.4" font-size="27" font-weight="800" fill="#ffffff" text-anchor="middle">Purchase</text>
+<text x="300.0" y="628.4" font-size="22" font-weight="500" fill="#1f2430" text-anchor="middle">&quot;নিচ্ছি&quot; — প্রস্তাব, সহজ চেকআউট</text>
+<path d="M157.6,651.1999999999999 L442.4,651.1999999999999 L410.0,715.1999999999999 L190.0,715.1999999999999 Z" fill="#2e8b2e"/>
+<text x="300.0" y="693.2" font-size="27" font-weight="800" fill="#ffffff" text-anchor="middle">Retention</text>
+<text x="300.0" y="745.2" font-size="22" font-weight="500" fill="#1f2430" text-anchor="middle">&quot;আবার নেব&quot; — ফলো-আপ, টিপস, লয়্যালটি</text>
+</svg>

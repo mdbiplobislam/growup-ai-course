@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 837" width="600" height="837" role="img" aria-label="মাইলস্টোনের চার ধাপ: পরিকল্পনা বা কনসেপ্ট, মূল কাজের প্রথম অংশ, সম্পূর্ণ খসড়া, চূড়ান্ত ফাইল ও হস্তান্তর। প্রতিটা মাইলস্টোন funded হলে তবেই কাজ শুরু।" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Bangla Sangam MN','Vrinda',sans-serif">
+<title>মাইলস্টোনের চার ধাপ: পরিকল্পনা বা কনসেপ্ট, মূল কাজের প্রথম অংশ, সম্পূর্ণ খসড়া, চূড়ান্ত ফাইল ও হস্তান্তর। প্রতিটা মাইলস্টোন funded হলে তবেই কাজ শুরু।</title>
+<rect x="0" y="0" width="600" height="837" rx="20" fill="#ffffff"/>
+<text x="28.0" y="62.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">নির্দিষ্ট দামের চুক্তিতে চার</text>
+<text x="28.0" y="106.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">মাইলস্টোন</text>
+<rect x="28" y="156" width="544" height="109.7" rx="16" fill="#3a78f2" fill-opacity="0.09" stroke="#3a78f2" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="172" width="52" height="46" rx="23" fill="#3a78f2"/>
+<text x="72.0" y="203.0" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+<text x="112.0" y="199.7" font-size="27" font-weight="800" fill="#3a78f2" text-anchor="start">পরিকল্পনা / কনসেপ্ট</text>
+<text x="112.0" y="241.3" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">ছোট, দ্রুত — বিশ্বাস তৈরি হয়</text>
+<line x1="300.0" y1="269.72" x2="300.0" y2="281.72" stroke="#9aa3b5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M291.0,279.72 L300.0,291.72 L309.0,279.72 Z" fill="#9aa3b5"/>
+<rect x="28" y="295.72" width="544" height="109.7" rx="16" fill="#8a55e0" fill-opacity="0.09" stroke="#8a55e0" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="311.72" width="52" height="46" rx="23" fill="#8a55e0"/>
+<text x="72.0" y="342.7" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+<text x="112.0" y="339.4" font-size="27" font-weight="800" fill="#8a55e0" text-anchor="start">মূল কাজের প্রথম অংশ</text>
+<text x="112.0" y="381.0" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">দুই পক্ষই দিক ঠিক আছে কি না দেখে</text>
+<line x1="300.0" y1="409.44000000000005" x2="300.0" y2="421.44000000000005" stroke="#9aa3b5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M291.0,419.44000000000005 L300.0,431.44000000000005 L309.0,419.44000000000005 Z" fill="#9aa3b5"/>
+<rect x="28" y="435.44000000000005" width="544" height="109.7" rx="16" fill="#1f9e83" fill-opacity="0.09" stroke="#1f9e83" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="451.44000000000005" width="52" height="46" rx="23" fill="#1f9e83"/>
+<text x="72.0" y="482.4" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+<text x="112.0" y="479.1" font-size="27" font-weight="800" fill="#1f9e83" text-anchor="start">সম্পূর্ণ খসড়া</text>
+<text x="112.0" y="520.7" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">সংশোধনের সুযোগ</text>
+<line x1="300.0" y1="549.1600000000001" x2="300.0" y2="561.1600000000001" stroke="#9aa3b5" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M291.0,559.1600000000001 L300.0,571.1600000000001 L309.0,559.1600000000001 Z" fill="#9aa3b5"/>
+<rect x="28" y="575.1600000000001" width="544" height="109.7" rx="16" fill="#2e8b2e" fill-opacity="0.09" stroke="#2e8b2e" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="46" y="591.1600000000001" width="52" height="46" rx="23" fill="#2e8b2e"/>
+<text x="72.0" y="622.2" font-size="24" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+<text x="112.0" y="618.8" font-size="27" font-weight="800" fill="#2e8b2e" text-anchor="start">চূড়ান্ত ফাইল ও হস্তান্তর</text>
+<text x="112.0" y="660.5" font-size="24" font-weight="500" fill="#1f2430" text-anchor="start">সমাপ্তি</text>
+<rect x="28" y="706.8800000000001" width="544" height="102.2" rx="16" fill="#2b3a67"/>
+<text x="52.0" y="748.9" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">নিয়ম: মাইলস্টোন funded না থাকলে কাজ শুরু নয়</text>
+<text x="52.0" y="783.0" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">— ব্যতিক্রম নেই</text>
+</svg>

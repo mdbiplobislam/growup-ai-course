@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 687" width="600" height="687" role="img" aria-label="Fixed নাকি hourly: পরিধি স্পষ্ট ও একবারের কাজ হলে fixed price, পরিধি অস্পষ্ট বা গবেষণা লাগলে hourly, চলমান কাজে hourly বা রিটেইনার, নতুন ক্লায়েন্ট ও বড় প্রকল্পে fixed এবং ছোট মাইলস্টোন।" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Bangla Sangam MN','Vrinda',sans-serif">
+<title>Fixed নাকি hourly: পরিধি স্পষ্ট ও একবারের কাজ হলে fixed price, পরিধি অস্পষ্ট বা গবেষণা লাগলে hourly, চলমান কাজে hourly বা রিটেইনার, নতুন ক্লায়েন্ট ও বড় প্রকল্পে fixed এবং ছোট মাইলস্টোন।</title>
+<rect x="0" y="0" width="600" height="687" rx="20" fill="#ffffff"/>
+<text x="28.0" y="62.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">Fixed নাকি Hourly? — চার নিয়ম</text>
+<text x="28.0" y="102.0" font-size="23" font-weight="500" fill="#4a5163" text-anchor="start">মূল্য কৌশল নথির তৃতীয় অংশ</text>
+<text x="153.0" y="162.0" font-size="23" font-weight="800" fill="#3a78f2" text-anchor="middle">পরিস্থিতি</text>
+<text x="447.0" y="162.0" font-size="23" font-weight="800" fill="#1f9e83" text-anchor="middle">দামের ধরন</text>
+<rect x="28" y="180" width="250.0" height="87.6" rx="12" fill="#3a78f2" fill-opacity="0.09" stroke="#3a78f2" stroke-opacity="0.5" stroke-width="2"/>
+<rect x="322.0" y="180" width="250.0" height="87.6" rx="12" fill="#1f9e83" fill-opacity="0.12" stroke="#1f9e83" stroke-opacity="0.6" stroke-width="2"/>
+<text x="42.0" y="214.0" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">পরিধি স্পষ্ট + একবারের</text>
+<text x="42.0" y="244.8" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">কাজ</text>
+<text x="336.0" y="229.4" font-size="22" font-weight="700" fill="#1f2430" text-anchor="start">Fixed price</text>
+<line x1="286.0" y1="223.8" x2="304.0" y2="223.8" stroke="#8f99ad" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M302.0,215.8 L314.0,223.8 L302.0,231.8 Z" fill="#8f99ad"/>
+<rect x="28" y="279.6" width="250.0" height="87.6" rx="12" fill="#3a78f2" fill-opacity="0.09" stroke="#3a78f2" stroke-opacity="0.5" stroke-width="2"/>
+<rect x="322.0" y="279.6" width="250.0" height="87.6" rx="12" fill="#1f9e83" fill-opacity="0.12" stroke="#1f9e83" stroke-opacity="0.6" stroke-width="2"/>
+<text x="42.0" y="313.6" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">পরিধি অস্পষ্ট বা</text>
+<text x="42.0" y="344.4" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">গবেষণা লাগবে</text>
+<text x="336.0" y="329.0" font-size="22" font-weight="700" fill="#1f2430" text-anchor="start">Hourly</text>
+<line x1="286.0" y1="323.4" x2="304.0" y2="323.4" stroke="#8f99ad" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M302.0,315.4 L314.0,323.4 L302.0,331.4 Z" fill="#8f99ad"/>
+<rect x="28" y="379.20000000000005" width="250.0" height="56.8" rx="12" fill="#3a78f2" fill-opacity="0.09" stroke="#3a78f2" stroke-opacity="0.5" stroke-width="2"/>
+<rect x="322.0" y="379.20000000000005" width="250.0" height="56.8" rx="12" fill="#1f9e83" fill-opacity="0.12" stroke="#1f9e83" stroke-opacity="0.6" stroke-width="2"/>
+<text x="42.0" y="413.2" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">চলমান বা মাসিক কাজ</text>
+<text x="336.0" y="413.2" font-size="22" font-weight="700" fill="#1f2430" text-anchor="start">Hourly বা রিটেইনার</text>
+<line x1="286.0" y1="407.6" x2="304.0" y2="407.6" stroke="#8f99ad" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M302.0,399.6 L314.0,407.6 L302.0,415.6 Z" fill="#8f99ad"/>
+<rect x="28" y="448.00000000000006" width="250.0" height="87.6" rx="12" fill="#3a78f2" fill-opacity="0.09" stroke="#3a78f2" stroke-opacity="0.5" stroke-width="2"/>
+<rect x="322.0" y="448.00000000000006" width="250.0" height="87.6" rx="12" fill="#1f9e83" fill-opacity="0.12" stroke="#1f9e83" stroke-opacity="0.6" stroke-width="2"/>
+<text x="42.0" y="482.0" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">নতুন ক্লায়েন্ট + বড়</text>
+<text x="42.0" y="512.8" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">প্রকল্প</text>
+<text x="336.0" y="482.0" font-size="22" font-weight="700" fill="#1f2430" text-anchor="start">Fixed, ছোট</text>
+<text x="336.0" y="512.8" font-size="22" font-weight="700" fill="#1f2430" text-anchor="start">মাইলস্টোনে ভাগ</text>
+<line x1="286.0" y1="491.8" x2="304.0" y2="491.8" stroke="#8f99ad" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M302.0,483.8 L314.0,491.8 L302.0,499.8 Z" fill="#8f99ad"/>
+<rect x="28" y="557.6" width="544" height="102.2" rx="16" fill="#2b3a67"/>
+<text x="52.0" y="599.6" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">চাপ এলে পরিধি কমান বা সময় বাড়ান — দাম</text>
+<text x="52.0" y="633.7" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">কমাবেন না</text>
+</svg>

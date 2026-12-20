@@ -449,6 +449,8 @@ body.ed-mode .cb-ctrls{display:flex;}
   figure.lsfig .box:has(> svg){overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px;}
   figure.lsfig .box > svg{min-width:760px;}
   figure.lsfig:has(.box > svg) figcaption::before{content:"↔ পাশে সরিয়ে পুরো ছবি দেখুন · ";color:var(--indigo-light);font-weight:600;}
+  /* lesson diagrams (image files): give them the full width on phones */
+  figure.lsfig.gu-fig .box{padding:6px;}
 }
 @media (max-width:420px){
   .hero{padding:24px 18px;}
@@ -459,3 +461,5 @@ body.ed-mode .cb-ctrls{display:flex;}
   .md h2{font-size:1.2rem;}
   .md th,.md td{padding:10px 12px;}
 }
+/* reference list note under each day */
+.gu-refnote{font-size:0.862rem;color:var(--text-light);}

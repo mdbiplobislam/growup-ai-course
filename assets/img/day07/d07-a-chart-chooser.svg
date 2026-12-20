@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 862" width="600" height="862" role="img" aria-label="কোন চার্ট কখন: তুলনায় Bar, সময়ের প্রবণতায় Line, অংশের অনুপাতে Pie, দুই ভেরিয়েবলের সম্পর্কে Scatter, সঠিক সংখ্যায় Table।" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI','Bangla Sangam MN','Vrinda',sans-serif">
+<title>কোন চার্ট কখন: তুলনায় Bar, সময়ের প্রবণতায় Line, অংশের অনুপাতে Pie, দুই ভেরিয়েবলের সম্পর্কে Scatter, সঠিক সংখ্যায় Table।</title>
+<rect x="0" y="0" width="600" height="862" rx="20" fill="#ffffff"/>
+<text x="28.0" y="62.0" font-size="33" font-weight="800" fill="#1f2430" text-anchor="start">কোন চার্ট কখন?</text>
+<text x="28.0" y="102.0" font-size="23" font-weight="500" fill="#4a5163" text-anchor="start">প্রশ্নটা কী জানতে চাইছে, সেটা দেখে চার্ট বাছুন</text>
+<rect x="28.0" y="140.0" width="264.0" height="169.3" rx="16" fill="#3a78f2" fill-opacity="0.09" stroke="#3a78f2" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="44.0" y="156" width="96" height="60" rx="8" fill="#ffffff" stroke="#3a78f2" stroke-opacity="0.4"/>
+<rect x="56.0" y="186.0" width="13" height="23.0" rx="2" fill="#3a78f2"/>
+<rect x="76.0" y="169.9" width="13" height="39.1" rx="2" fill="#3a78f2"/>
+<rect x="96.0" y="192.9" width="13" height="16.1" rx="2" fill="#3a78f2"/>
+<rect x="116.0" y="179.1" width="13" height="29.9" rx="2" fill="#3a78f2"/>
+<text x="44.0" y="249.0" font-size="25" font-weight="800" fill="#3a78f2" text-anchor="start">Bar — তুলনা</text>
+<text x="44.0" y="285.5" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">পণ্যভিত্তিক বিক্রয়</text>
+<rect x="308.0" y="140.0" width="264.0" height="169.3" rx="16" fill="#8a55e0" fill-opacity="0.09" stroke="#8a55e0" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="324.0" y="156" width="96" height="60" rx="8" fill="#ffffff" stroke="#8a55e0" stroke-opacity="0.4"/>
+<polyline points="334.0,194.8 353.0,188.2 372.0,190.4 391.0,177.2 410.0,170.6" fill="none" stroke="#8a55e0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="324.0" y="249.0" font-size="25" font-weight="800" fill="#8a55e0" text-anchor="start">Line — প্রবণতা</text>
+<text x="324.0" y="285.5" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">মাসিক আয়ের ধারা</text>
+<rect x="28.0" y="325.3" width="264.0" height="200.1" rx="16" fill="#d9821a" fill-opacity="0.09" stroke="#d9821a" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="44.0" y="341.3" width="96" height="60" rx="8" fill="#ffffff" stroke="#d9821a" stroke-opacity="0.4"/>
+<circle cx="92.0" cy="371.3" r="23" fill="#d9821a" fill-opacity="0.35"/>
+<path d="M92.0,371.3 L92.0,348.3 A23,23 0 0 1 113.8,378.4 Z" fill="#d9821a"/>
+<text x="44.0" y="434.3" font-size="25" font-weight="800" fill="#d9821a" text-anchor="start">Pie — অনুপাত</text>
+<text x="44.0" y="470.8" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">খরচের ভাগ (সর্বোচ্চ</text>
+<text x="44.0" y="501.6" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">৫–৬ ভাগ)</text>
+<rect x="308.0" y="325.3" width="264.0" height="200.1" rx="16" fill="#1f9e83" fill-opacity="0.09" stroke="#1f9e83" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="324.0" y="341.3" width="96" height="60" rx="8" fill="#ffffff" stroke="#1f9e83" stroke-opacity="0.4"/>
+<circle cx="341.6" cy="384.5" r="4.5" fill="#1f9e83"/>
+<circle cx="353.0" cy="380.1" r="4.5" fill="#1f9e83"/>
+<circle cx="360.6" cy="373.5" r="4.5" fill="#1f9e83"/>
+<circle cx="372.0" cy="371.3" r="4.5" fill="#1f9e83"/>
+<circle cx="379.6" cy="366.0" r="4.5" fill="#1f9e83"/>
+<circle cx="391.0" cy="362.5" r="4.5" fill="#1f9e83"/>
+<circle cx="400.9" cy="355.9" r="4.5" fill="#1f9e83"/>
+<circle cx="368.2" cy="380.1" r="4.5" fill="#1f9e83"/>
+<text x="324.0" y="434.3" font-size="25" font-weight="800" fill="#1f9e83" text-anchor="start">Scatter — সম্পর্ক</text>
+<text x="324.0" y="470.8" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">বিজ্ঞাপন খরচ বনাম</text>
+<text x="324.0" y="501.6" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">বিক্রয়</text>
+<rect x="28.0" y="541.4" width="264.0" height="169.3" rx="16" fill="#2b3a67" fill-opacity="0.09" stroke="#2b3a67" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="44.0" y="557.4" width="96" height="60" rx="8" fill="#ffffff" stroke="#2b3a67" stroke-opacity="0.4"/>
+<line x1="54.0" y1="573.4" x2="130.0" y2="573.4" stroke="#2b3a67" stroke-width="2"/>
+<line x1="54.0" y1="587.4" x2="130.0" y2="587.4" stroke="#2b3a67" stroke-width="2"/>
+<line x1="54.0" y1="601.4" x2="130.0" y2="601.4" stroke="#2b3a67" stroke-width="2"/>
+<line x1="92.0" y1="566.4" x2="92.0" y2="608.4" stroke="#2b3a67" stroke-width="2"/>
+<text x="44.0" y="650.4" font-size="25" font-weight="800" fill="#2b3a67" text-anchor="start">Table — নির্ভুলতা</text>
+<text x="44.0" y="686.9" font-size="22" font-weight="500" fill="#1f2430" text-anchor="start">আর্থিক হিসাব</text>
+<rect x="28" y="732.7" width="544" height="102.2" rx="16" fill="#2b3a67"/>
+<text x="52.0" y="774.7" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">তুলনা → Bar · প্রবণতা → Line · অনুপাত → Pie ·</text>
+<text x="52.0" y="808.8" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">সম্পর্ক → Scatter · নির্ভুলতা → Table</text>
+</svg>
