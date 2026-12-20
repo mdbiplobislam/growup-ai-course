@@ -190,18 +190,22 @@ html{font-synthesis-style:none;}
 .day-index-head{display:flex;align-items:center;gap:10px;color:var(--text);font-size:.92rem;}
 .day-index-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border-strong),transparent);}
 .idx-parts{gap:8px 14px;}
-.idx-part{position:relative;display:flex;align-items:center;gap:10px;border-left:0;padding:9px 12px;border-radius:12px;
+.idx-part{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border-left:0;padding:10px 12px;border-radius:12px;
   background:color-mix(in srgb,var(--pc) 5%,transparent);border:1px solid color-mix(in srgb,var(--pc) 16%,transparent);
-  transition:background .15s,border-color .15s,transform .15s var(--ease);}
+  transition:background .15s,border-color .15s;}
 .idx-part:hover{background:color-mix(in srgb,var(--pc) 11%,transparent);border-color:color-mix(in srgb,var(--pc) 45%,transparent);}
-.idx-part-head{flex:1;min-width:0;margin:0;align-items:center;}
+.idx-part-head{flex:1 1 auto;min-width:0;margin:0;align-items:center;}
 .idx-part-label{flex:0 0 auto;}
 .idx-part-title{font-size:.9rem;line-height:1.45;}
-.idx-chips{flex:0 0 auto;}
-.idx-chip{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;font-size:0;
-  background:var(--surface2);border:1px solid var(--border);}
-.idx-chip::after{content:"→";font-size:.85rem;color:color-mix(in srgb,var(--pc) 70%,var(--text));}
-.idx-chip:hover{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 18%,transparent);}
+/* sub-topic chips keep their words and sit on their own line */
+.idx-chips{flex:1 1 100%;gap:6px;}
+.idx-chip{font-size:.74rem;padding:3px 11px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);
+  transition:border-color .15s,color .15s,background .15s;}
+.idx-chip:hover{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent);}
+/* a part whose only chip is the generic "দেখুন →": a round arrow at the end of the row */
+.idx-part.gu-single .idx-chips{flex:0 0 auto;}
+.idx-part.gu-single .idx-chip{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;font-size:0;}
+.idx-part.gu-single .idx-chip::after{content:"→";font-size:.85rem;color:color-mix(in srgb,var(--pc) 70%,var(--text));}
 
 /* the lesson's own "Day NN — title" heading repeats the hero title right above it */
 .md-body > h1.gu-dup,.md-body > .cb-sec > h1.gu-dup{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}

@@ -65,6 +65,11 @@
       h.parentNode.insertBefore(head,h);
       head.querySelector('.sec-t').appendChild(h);
     });
+    /* a part whose only link is the generic "দেখুন →" gets a compact arrow (theme.css) */
+    page.querySelectorAll('.idx-part').forEach(function(p){
+      var c=p.querySelectorAll('.idx-chip');
+      if(c.length===1&&/^\s*দেখুন\s*→?\s*$/.test(c[0].textContent)){ p.classList.add('gu-single'); c[0].setAttribute('aria-label','দেখুন'); }
+    });
     /* the lesson opens with "Day NN — title", the same words as the hero right above it */
     var h1=page.querySelector('.md-body h1');
     if(h1&&/^\s*Day\s*\d+\s*[—–-]/.test(h1.textContent)) h1.classList.add('gu-dup');
