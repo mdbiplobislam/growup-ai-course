@@ -340,7 +340,11 @@ body.look-light details.gu-quiz[open] summary::before{color:#fff;}
   #lms-home{padding:18px 16px;}
   .lh-head{align-items:stretch;}
   .lh-go{display:block;text-align:center;line-height:1.5;}
-  .lh-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .lh-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .lh-stat{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:10px 12px;}
+  .lh-stat .i{grid-row:span 2;font-size:1.1rem;}
+  .lh-stat .v{font-size:1.15rem;margin-top:0;line-height:1.3;}
+  .lh-stat .l{font-size:.74rem;line-height:1.45;}
   .hero{padding:30px 20px 26px;}
   .hero h1{font-size:1.65rem;}
   .hero-stat{min-width:0;}
