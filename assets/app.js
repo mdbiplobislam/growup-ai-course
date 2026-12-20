@@ -35,6 +35,7 @@ function mountPage(dnum, d){
   wrap.innerHTML = d.shell;
   const node = wrap.firstElementChild;
   host.appendChild(node);
+  a11yShell(node);
   buildFooter(dnum);
 }
 
@@ -234,14 +235,42 @@ function gotoNext(){
   if(idx<DAY_KEYS.length-1) showDay(DAY_KEYS[idx+1]);
 }
 
-function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
-function closeSidebarMobile(){ if(window.innerWidth<=820) document.getElementById('sidebar').classList.remove('open'); }
+function setSidebar(open){
+  const sb = document.getElementById('sidebar'); if(!sb) return;
+  sb.classList.toggle('open', open);
+  document.body.classList.toggle('nav-open', open);
+  const mb = document.querySelector('.menu-btn'); if(mb) mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function toggleSidebar(){ const sb = document.getElementById('sidebar'); setSidebar(!(sb && sb.classList.contains('open'))); }
+function closeSidebarMobile(){ if(window.innerWidth<=820) setSidebar(false); }
+
+/* phone menu: tap outside it or press Esc to close */
+document.addEventListener('click', function(e){
+  const sb = document.getElementById('sidebar');
+  if(!sb || !sb.classList.contains('open')) return;
+  if(sb.contains(e.target) || (e.target.closest && e.target.closest('.menu-btn'))) return;
+  setSidebar(false);
+});
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape'){ const sb = document.getElementById('sidebar'); if(sb && sb.classList.contains('open')) setSidebar(false); return; }
+  /* the "Home" row and the part headings in a day's index are clickable divs: let Enter/Space open them too */
+  const t = e.target;
+  if((e.key==='Enter' || e.key===' ') && t && t.matches && t.matches('.home-link, .idx-part-head')){ e.preventDefault(); t.click(); }
+});
+function a11yShell(root){
+  (root||document).querySelectorAll('.home-link, .idx-part-head').forEach(function(el){
+    if(!el.hasAttribute('tabindex')){ el.setAttribute('tabindex','0'); el.setAttribute('role','button'); }
+  });
+  const mb = document.querySelector('.menu-btn');
+  if(mb && !mb.hasAttribute('aria-controls')){ mb.setAttribute('aria-controls','sidebar'); mb.setAttribute('aria-expanded','false'); }
+}
 
 function boot(){
   return fetch(DATA+'nav.json').then(r=>r.json()).then(function(nav){
     NAV = nav;
     DAY_KEYS = nav.order.slice().sort();
     document.getElementById('app-root').innerHTML = nav.shell + '<div id="pages"></div>' + nav.shellBottom;
+    a11yShell();
     updateNavButtons();
     window.dispatchEvent(new CustomEvent('nav-ready'));
     const m = /^#day-(\d\d)$/.exec(location.hash||'');

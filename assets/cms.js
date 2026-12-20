@@ -3,11 +3,28 @@
 (function(){
 'use strict';
 var KEY='ai-b01-cms-v2', mem={};
+var SEED={}; // day key -> hash of the shipped masterclass blocks seen this session
+/* A day that nobody has edited is not saved: its blocks come from data/ins/NN.json every time.
+   Saving every opened day used to fill the browser's 5 MB storage after a few days (Day 22 and
+   23 alone were 4 MB) and show learners a "save failed" error they could do nothing about. */
+function pristine(k,p){
+  if(!p) return true;
+  if(p.order || (p.tail&&p.tail.length)) return false;
+  if(p.sec){ for(var s in p.sec){ if(Object.prototype.hasOwnProperty.call(p.sec,s)) return false; } }
+  var h=SEED[k]; if(!h){ try{h=localStorage.getItem(KEY+':seed:'+k);}catch(e){} }
+  if(!h) return !Object.keys(p.ins||{}).length; // a day without masterclass blocks
+  return seedHash(p.ins||{})===h;
+}
+function compact(d){
+  var out={settings:d.settings,pages:{}};
+  Object.keys(d.pages||{}).forEach(function(k){ if(!pristine(k,d.pages[k])) out.pages[k]=d.pages[k]; });
+  return out;
+}
 var store={
   read:function(){ try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):(mem.d||null);}catch(e){return mem.d||null;} },
   write:function(d){
     mem.d=d;
-    try{ localStorage.setItem(KEY,JSON.stringify(d)); return true; }
+    try{ localStorage.setItem(KEY,JSON.stringify(compact(d))); return true; }
     catch(e){
       // ব্রাউজারের সেভ-জায়গা (localStorage) ভরে গেছে — সাধারণত বড় ছবির কারণে।
       // চুপচাপ ব্যর্থ না হয়ে ব্যবহারকারীকে সরাসরি জানানো হচ্ছে।
@@ -29,12 +46,18 @@ window.__CMS_PAGE__=function(key,ins){
   if(!ins||typeof ins!=='object')return;
   var h=seedHash(ins),ap=null,sk=KEY+':seed:'+key;
   try{ap=localStorage.getItem(sk);}catch(e){ap=mem['s'+key]||null;}
+  SEED[key]=h;
   if(ap!==h){
     DB.pages[key]={sec:{},order:null,tail:[],ins:ins};
-    store.write(DB); mem['s'+key]=h;
+    mem['s'+key]=h;
     try{localStorage.setItem(sk,h);}catch(e){}
+    store.write(DB);
+  } else if(!DB.pages[key]){
+    DB.pages[key]={sec:{},order:null,tail:[],ins:ins}; // unedited day: not in storage, rebuild from the file
   }
 };
+/* one-time clean-up for browsers that already hold every opened day */
+(function(){ try{ var raw=localStorage.getItem(KEY); if(raw&&raw.length>200000) store.write(DB); }catch(e){} })();
 if(!DB.pages)DB.pages={};
 if(!DB.settings)DB.settings={theme:'light',font:'m',width:'normal',accent:'#4f8cff'};
 
@@ -89,7 +112,7 @@ function blockHTML(b){
       return '<'+g+' class="cb-list">'+(d.items||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</'+g+'>';
     case 'callout': return '<div class="cb-callout" style="--cc:'+esc(d.color||'#4f8cff')+'"><div class="cb-co-h"><span class="ic">'+esc(d.icon||'💡')+'</span>'+esc(d.title||'')+'</div><div class="cb-co-b">'+nl2br(d.body)+'</div></div>';
     case 'chips': return '<div class="cb-chips">'+(d.label?'<div class="cb-chips-label">'+esc(d.label)+'</div>':'')+(d.items||[]).map(function(c){return '<span class="cb-chip" style="--pc:'+esc(c.color||'#4f8cff')+'">'+esc(c.text)+'</span>';}).join('')+'</div>';
-    case 'image': return '<div class="cb-img">'+(d.src?'<img src="'+d.src+'" alt="'+esc(d.caption||'')+'">':'')+(d.caption?'<div class="cap">'+esc(d.caption)+'</div>':'')+'</div>';
+    case 'image': return '<div class="cb-img">'+(d.src?'<img src="'+d.src+'" alt="'+esc(d.caption||'')+'" loading="lazy" decoding="async">':'')+(d.caption?'<div class="cap">'+esc(d.caption)+'</div>':'')+'</div>';
     case 'table': return '<table class="cb-tbl"><thead><tr>'+(d.headers||[]).map(function(x){return '<th>'+esc(x)+'</th>';}).join('')+'</tr></thead><tbody>'+(d.rows||[]).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
     case 'code': return '<div class="cb-code"><div class="hd"><span>'+esc(d.title||'প্রম্পট')+'</span><button type="button" data-copy="1">কপি</button></div><pre>'+esc(d.code)+'</pre></div>';
     case 'flow': var st=d.steps||[],p=[];
@@ -98,8 +121,8 @@ function blockHTML(b){
     case 'quote': return '<div class="cb-quote">'+nl2br(d.text)+'</div>';
     case 'divider': return '<hr class="cb-divider">';
     case 'video': var id=(d.url||'').match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/);
-      return id?'<div class="cb-video"><iframe src="https://www.youtube.com/embed/'+id[1]+'" allowfullscreen loading="lazy"></iframe></div>':'<div class="cb-quote">ভিডিও লিংক ঠিক নয়</div>';
-    case 'html': return '<div class="cb-raw">'+(d.html||'')+'</div>';
+      return id?'<div class="cb-video"><iframe src="https://www.youtube.com/embed/'+id[1]+'" title="YouTube ভিডিও" allowfullscreen loading="lazy"></iframe></div>':'<div class="cb-quote">ভিডিও লিংক ঠিক নয়</div>';
+    case 'html': return '<div class="cb-raw">'+String(d.html||'').replace(/<img(?![^>]*\bloading=)/g,'<img loading="lazy" decoding="async"')+'</div>';
   }
   return '';
 }

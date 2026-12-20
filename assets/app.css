@@ -409,3 +409,53 @@ body.ed-mode .cb-ctrls{display:flex;}
 @media print{.ed-bar,.cb-add,.cb-ctrls,.sec-ctrls,.sec-ins,.fmt{display:none !important;}}
 @media (max-width:820px){.ed-bar{right:10px;bottom:10px;}.ed-btn{padding:8px 13px;font-size:0.862rem;}}
 
+
+/* ===== Phone & small-screen fixes (Dec 2026) ===== */
+/* wide tables scroll inside their own box (stage.js wraps them) instead of pushing the page sideways */
+.tbl-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:20px 0;border-radius:14px;}
+.tbl-scroll>table{margin:0;}
+.tbl-scroll:focus-visible{outline-offset:2px;}
+/* long prompts, links and file names in inline code wrap instead of overflowing */
+.md code{overflow-wrap:anywhere;}
+.md-body a{overflow-wrap:anywhere;}
+.md img{max-width:100%;height:auto;}
+
+/* phone menu: dimmed backdrop while the day list is open */
+@media (max-width:820px){
+  body.nav-open::after{content:"";position:fixed;inset:0;background:rgba(5,5,15,.55);z-index:45;}
+  .sidebar{width:min(300px,86vw);min-width:0;}
+  .sidebar.open{box-shadow:6px 0 30px rgba(0,0,0,.55);}
+
+  /* top bar: two tidy rows instead of three crowded ones */
+  .topbar{flex-wrap:wrap;row-gap:8px;column-gap:10px;padding:8px 12px;}
+  .topbar .crumb{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .topbar #lms-user{margin-left:0;gap:8px;}
+  .topbar > div:not(.crumb):not(#lms-user){order:3;flex:1 1 100%;}
+  .topbar .nav-btns{flex:1;}
+  .topbar .nav-btns button{flex:1;}
+  .nav-btns button,.menu-btn{white-space:nowrap;padding:8px 12px;min-height:40px;}
+  .gu-stagebtn{display:none !important;} /* projector mode is for the classroom screen, not a phone */
+
+  /* home: stats as an even 2 × 2 grid */
+  .hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .hero-stat{padding:10px 14px;}
+  .toc-grid{grid-template-columns:1fr;}
+  .idx-parts{grid-template-columns:1fr;}
+  .day-index{padding:18px 16px 14px;}
+  .day-footer{flex-direction:column;}
+  .day-footer .fbtn.next{text-align:left;}
+
+  /* diagrams: keep their text readable and let them scroll sideways */
+  figure.lsfig .box:has(> svg){overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px;}
+  figure.lsfig .box > svg{min-width:760px;}
+  figure.lsfig:has(.box > svg) figcaption::before{content:"↔ পাশে সরিয়ে পুরো ছবি দেখুন · ";color:var(--indigo-light);font-weight:600;}
+}
+@media (max-width:420px){
+  .hero{padding:24px 18px;}
+  .hero h1{font-size:1.4rem;}
+  .day-title-block h1{font-size:1.4rem;}
+  .md .sec-head{padding:14px;gap:12px;}
+  .md .sec-head .sec-n{min-width:44px;height:44px;font-size:1.3rem;border-radius:12px;}
+  .md h2{font-size:1.2rem;}
+  .md th,.md td{padding:10px 12px;}
+}
