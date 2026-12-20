@@ -61,7 +61,7 @@ html{font-synthesis-style:none;}
 .phase-label{text-transform:none;letter-spacing:.02em;font-size:.7rem;color:color-mix(in srgb,var(--brand2) 45%,var(--text-light));}
 .nav-group-title{border-radius:10px;}
 .day-link{align-items:center;padding:6px 10px 6px 10px;border-left:0;transition:background .15s,color .15s;}
-.day-link .dn{display:inline-grid;place-items:center;flex:0 0 26px;min-width:26px;height:22px;border-radius:7px;
+.day-link .dn{display:inline-flex;align-items:center;justify-content:center;gap:1px;white-space:nowrap;flex:0 0 26px;min-width:26px;height:22px;border-radius:7px;
   font-size:.7rem;opacity:1;background:var(--surface2);color:var(--text-light);transition:background .15s,color .15s;}
 .day-link:hover .dn{color:var(--text);}
 .day-link.active{background:linear-gradient(90deg,color-mix(in srgb,var(--brand1) 24%,transparent),color-mix(in srgb,var(--brand1) 6%,transparent));
@@ -70,7 +70,7 @@ html{font-synthesis-style:none;}
 /* completed day: a neat green tick badge (it used to be a bare green block behind the number) */
 .day-link.lms-done .dn{background:color-mix(in srgb,var(--green) 22%,transparent) !important;
   color:color-mix(in srgb,var(--green) 80%,var(--text)) !important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 50%,transparent);}
-.day-link.lms-done .dn::after{content:"✓" !important;font-size:.62rem;margin-left:2px;}
+.day-link.lms-done .dn::after{content:"✓" !important;font-size:.62rem;}
 .day-link.lms-done{flex-wrap:nowrap;}
 .day-link.lms-done .dn{flex-basis:34px;min-width:34px;}
 .day-link.active.lms-done .dn{background:var(--grad) !important;color:#fff !important;box-shadow:none;}
@@ -257,7 +257,7 @@ html{font-synthesis-style:none;}
 figure.lsfig{margin:26px 0;}
 figure.lsfig .box{border-radius:var(--r-lg) !important;overflow:hidden;
   border:1px solid color-mix(in srgb,var(--brand1) 22%,var(--border)) !important;box-shadow:var(--lift);}
-figure.lsfig.gu-fig .box{background:#FFFFFF !important;padding:14px !important;}
+figure.lsfig.gu-fig .box{background:#FFFFFF !important;padding:14px !important;width:fit-content;max-width:100%;margin-inline:auto;}
 figure.lsfig .box img{display:block;margin:0 auto;border-radius:12px;}
 figure.lsfig figcaption{margin-top:10px;text-align:center;font-size:.86rem;color:var(--text-light);}
 figure.lsfig figcaption::before{color:var(--brand2);}
