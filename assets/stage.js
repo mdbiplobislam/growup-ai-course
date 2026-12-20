@@ -32,27 +32,52 @@
     setStage(document.body.classList.contains('stage'));
   }
 
-  /* "৩. তিন প্রেক্ষাপটের যোগাযোগ" → tile "৩" + h2 text. Idempotent: an edited section that
-     was saved with the wrapper is left as it is. */
+  /* Every part of the day gets the same header card, numbered the way the
+     "এই দিনের সূচিপত্র" index numbers it (Part 1, Part 2 …):
+     - "৩. তিন প্রেক্ষাপটের যোগাযোগ" → tile "৩" + title
+     - a part with no number ("আজকের ল্যাব ও কাজ") → an icon tile, still counted
+     - the reference list at the end → a link tile, labelled "আরও শিখুন"
+     Idempotent: a section that was edited and saved with the wrapper is left as it is. */
+  var ICONS=[[/রেফারেন্স/,'🔗'],[/প্রম্পট/,'💬'],[/ল্যাব|হাতে-কলমে|অনুশীলন/,'🧪'],[/যাচাই|কুইজ|পরীক্ষা/,'✅'],
+    [/পাঁচটা কথা|মূল কথা|সারসংক্ষেপ|সারাংশ/,'💡'],[/পর্যালোচনা|চেকলিস্ট/,'📋'],[/ভুল/,'⚠️']];
+  function iconFor(t){ for(var i=0;i<ICONS.length;i++){ if(ICONS[i][0].test(t)) return ICONS[i][1]; } return '✦'; }
+  function isRef(t){ return /^\s*রেফারেন্স/.test(t); }
+  var NUM=/^\s*([০-৯0-9]{1,2})[.।)]\s*/;
   function decorate(page){
-    var hs=page.querySelectorAll('.md-body h2'), total=bn(countNumbered(page));
+    var hs=[].slice.call(page.querySelectorAll('.md-body h2'));
+    var parts=hs.filter(function(h){ return !isRef(h.textContent); });
+    var total=bn(parts.length);
     hs.forEach(function(h){
       if(h.parentNode.classList.contains('sec-t')) return;
-      var m=/^\s*([০-৯0-9]{1,2})[.।)]\s*/.exec(h.textContent);
-      if(!m) return;
-      var tn=h.firstChild; // strip the number from the first text node only
-      if(!tn||tn.nodeType!==3||tn.nodeValue.indexOf(m[1])<0) return;
-      tn.nodeValue=tn.nodeValue.replace(/^\s*[০-৯0-9]{1,2}[.।)]\s*/,'');
+      var txt=h.textContent, ref=isRef(txt), m=NUM.exec(txt), tile, kick, num;
+      if(ref){ tile='🔗'; kick='আরও শিখুন'; num='';
+        var sec=h.closest('.cb-sec'); if(sec) sec.classList.add('gu-refs'); }
+      else{
+        num=bn(parts.indexOf(h)+1);
+        if(m){ var tn=h.firstChild;
+          if(tn&&tn.nodeType===3&&tn.nodeValue.indexOf(m[1])>=0){ tn.nodeValue=tn.nodeValue.replace(NUM,''); num=m[1]; } else m=null; }
+        tile=m?num:iconFor(txt); kick='অংশ '+num+' / '+total;
+      }
       var head=document.createElement('div'); head.className='sec-head';
-      head.innerHTML='<div class="sec-n" aria-hidden="true">'+m[1]+'</div><div class="sec-t"><div class="sec-k">অংশ '+m[1]+' / '+total+'</div></div>';
+      head.innerHTML='<div class="sec-n'+(m?'':' ic')+'" aria-hidden="true"></div><div class="sec-t"><div class="sec-k"></div></div>';
+      head.querySelector('.sec-n').textContent=tile; head.dataset.n=num;
+      head.querySelector('.sec-k').textContent=kick;
       h.parentNode.insertBefore(head,h);
       head.querySelector('.sec-t').appendChild(h);
     });
-  }
-  function countNumbered(page){
-    var n=0; page.querySelectorAll('.md-body h2').forEach(function(h){
-      if(/^\s*[০-৯0-9]{1,2}[.।)]/.test(h.textContent)||h.parentNode.classList.contains('sec-t')) n++; });
-    return n;
+    /* a part whose only link is the generic "দেখুন →" gets a compact arrow (theme.css) */
+    page.querySelectorAll('.idx-part').forEach(function(p){
+      var c=p.querySelectorAll('.idx-chip');
+      if(c.length===1&&/^\s*দেখুন\s*→?\s*$/.test(c[0].textContent)){ p.classList.add('gu-single'); c[0].setAttribute('aria-label','দেখুন'); }
+    });
+    /* the lesson opens with "Day NN — title", the same words as the hero right above it */
+    var h1=page.querySelector('.md-body h1');
+    if(h1&&/^\s*Day\s*\d+\s*[—–-]/.test(h1.textContent)) h1.classList.add('gu-dup');
+    /* the key/value table under it has an empty header row */
+    page.querySelectorAll('.md-body table').forEach(function(t){
+      var th=t.querySelectorAll('thead th');
+      if(th.length&&[].every.call(th,function(c){return !c.textContent.trim();})) t.classList.add('gu-meta');
+    });
   }
 
   var rail=null, links=[], targets=[];
@@ -66,7 +91,7 @@
     if(hs.length<2){ document.body.classList.remove('has-rail'); rail.innerHTML=''; return; }
     var html='<div class="rt">এই পাতায়</div>';
     hs.forEach(function(h,i){
-      var n=h.closest('.sec-head'); var num=n?n.querySelector('.sec-n').textContent+'. ':'';
+      var n=h.closest('.sec-head'); var sn=n?(n.dataset.n||n.querySelector('.sec-n').textContent):''; var num=/^[০-৯0-9]{1,2}$/.test(sn)?sn+'. ':'';
       html+='<a href="#" data-i="'+i+'"><span class="d"></span><span>'+num+h.textContent.replace(/^Day \d+ — /,'শুরু · ')+'</span></a>';
       targets.push(n||h);
     });
