@@ -46,7 +46,8 @@ def build_day(n):
     title = L.load(n)['title']
     deck_name = 'Day%s-Slides.pptx' % k
     count = deck.build(n, out(deck_name))
-    items.append((deck_name, 'আজকের স্লাইড', 'পাঠের মূল অংশ, ছক, পাঁচটা কথা ও আজকের কাজ — %sটি স্লাইড, ক্লাস ও রিভিশনের জন্য' % L.bn(count)))
+    what = 'পাঠের মূল অংশ, ছবি, ছক' if L.images(n) else 'পাঠের মূল অংশ, ছক'
+    items.append((deck_name, 'আজকের স্লাইড', '%s, পাঁচটা কথা ও আজকের কাজ — %sটি স্লাইড, ক্লাস ও রিভিশনের জন্য' % (what, L.bn(count))))
     js_name = 'Day%s-Job-Sheet-JS-%s-Workbook.docx' % (k, k)
     if workbook.build(n, out(js_name)):
         items.append((js_name, 'Job Sheet JS-%s ওয়ার্কবুক' % k, 'প্রতিটা ধাপের নিচে উত্তরের জায়গা, সফলতার মানদণ্ড ও হোমওয়ার্ক — পূরণ করে লিংক জমা দিন'))

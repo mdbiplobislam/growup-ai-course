@@ -208,3 +208,74 @@ def lesson_table(day, header_has, nth=0):
     if len(found) <= nth:
         raise KeyError('Day %s has no table with %r' % (day, header_has))
     return found[nth]
+
+
+def _short(t):
+    """The first phrase of a list item: up to its first full stop, colon or dash."""
+    return re.split(r'\s*(?:[।:—]|\.\s)', t.strip(), 1)[0].strip(' "“”')
+
+
+def h3_items(body):
+    """[(sub-heading, its first sentence)]"""
+    out = []
+    parts = re.split(r'^### (.+)$', no_code(body), flags=re.M)
+    for i in range(1, len(parts), 2):
+        head = strip_num(plain(parts[i]))
+        items = list_items(parts[i + 1])
+        sent = first_sentences(parts[i + 1], 1)
+        if items and (not sent or len(items) >= 3):
+            detail = ' · '.join(_short(t) for t in items[:4])
+        else:
+            detail = sent[0] if sent else ''
+        out.append((head, detail))
+    return out
+
+
+def lead_items(body):
+    """[(bold lead, the rest of its first sentence, or the list under it)]"""
+    out = []
+    text = no_code(body)
+    ms = list(re.finditer(r'^\*\*([^*\n]{3,90})\*\*[ :।.]*([^\n]*)$', text, re.M))
+    for j, m in enumerate(ms):
+        head = plain(m.group(1)).rstrip('।:.').strip()
+        rest = plain(m.group(2))
+        rest = re.split(r'(?<=[।?!])\s+', rest)[0] if rest else ''
+        if not rest:
+            end = ms[j + 1].start() if j + 1 < len(ms) else len(text)
+            under = text[m.end():end]
+            items = list_items(under)
+            if items:
+                rest = ' · '.join(_short(t) for t in items[:4])
+            else:
+                sent = first_sentences(under, 1)
+                rest = sent[0] if sent else ''
+        if head:
+            out.append((head, rest))
+    return out
+
+
+def images(day):
+    """{section index: [(path, alt)]} for pictures in the lesson and its masterclass blocks.
+    Section 0 is the text before the first '## ' heading, as in cms.js."""
+    k = '%02d' % int(day)
+    res = {}
+    for i, (_, body) in enumerate(sections(load(day)['content'])):
+        for src, alt in re.findall(r'<img src="(assets/img/[^"]+)" alt="([^"]*)"', body):
+            res.setdefault(i, []).append((src, alt))
+    p = os.path.join(ROOT, 'data', 'ins', k + '.json')
+    if os.path.exists(p):
+        with open(p, encoding='utf-8') as f:
+            ins = json.load(f).get('ins', {})
+        for sid, blocks in ins.items():
+            m = re.match(r'%s-s(\d+)$' % k, sid)
+            if not m:
+                continue
+            for b in blocks:
+                dd = b.get('data') or {}
+                if b.get('type') == 'image' and str(dd.get('src', '')).startswith('assets/img/'):
+                    res.setdefault(int(m.group(1)), []).append((dd['src'], plain(dd.get('caption', '') or '')))
+            s = json.dumps(blocks, ensure_ascii=False)
+            for src, rest in re.findall(r'src=\\"(assets/img/[^\\"]+)\\"([^>]*)', s):
+                alt = re.search(r'alt=\\"([^\\"]*)\\"', rest)
+                res.setdefault(int(m.group(1)), []).append((src, alt.group(1) if alt else ''))
+    return res

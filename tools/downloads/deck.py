@@ -4,6 +4,8 @@ Slides: cover · today's goal · agenda · one slide per lesson part (its
 sub-headings or key lines, plus its main table where there is one) ·
 the five key points · today's Job Sheet · next day.
 """
+import io
+import os
 import re
 
 from pptx import Presentation
@@ -12,6 +14,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
+from PIL import Image
 
 import lesson as L
 from office import FONT, SITE
@@ -25,6 +28,16 @@ B1 = RGBColor(0x7C, 0x74, 0xFF)
 B2 = RGBColor(0xB0, 0x7C, 0xFF)
 B3 = RGBColor(0x3F, 0xD4, 0xC6)
 W, H = Inches(13.333), Inches(7.5)
+FIG_CACHE = os.environ.get('FIG_CACHE', '/tmp/figcache')
+
+# Pictures the site shows one part early (the masterclass block sits at the
+# end of the part before). In the slides they go with the part they explain.
+PICTURE_PART = {
+    'assets/img/day23/d23-03-s2.webp': 3,
+    'assets/img/day23/d23-04-s3.webp': 4,
+    'assets/img/day23/d23-06-s5.webp': 6,
+    'assets/img/day23/d23-07-s6.webp': 7,
+}
 
 SKIP = ('রেফারেন্স', 'প্রম্পট লাইব্রেরি', 'আজকের ল্যাব', 'পাঁচটা কথা', 'পর্যালোচনা চেকলিস্ট',
         'আজকের Job Sheet', 'দ্রুত যাচাই', 'Phase 1 সমাপ্তি', 'হাতে-কলমে ওয়ার্কফ্লো', 'সম্পূর্ণ উদাহরণ')
@@ -205,6 +218,42 @@ class Deck:
                 p.runs[0].text = _clip(row[c] if c < len(row) else '', 120) or ' '
         return s
 
+    def points(self, kicker, title, pairs):
+        """Up to five items, each a bold line with one explaining line under it."""
+        s = self.slide()
+        self.heading(s, kicker, title)
+        pairs = [(_clip(h, 90), _clip(d, 150)) for h, d in pairs if h][:5]
+        per = int(Inches(4.85) / max(len(pairs), 1))
+        hs = 22 if len(pairs) <= 3 else 19
+        ds = 16 if len(pairs) <= 3 else 14
+        for i, (h, d) in enumerate(pairs):
+            y = Inches(1.95) + i * per
+            _box(s, Inches(0.6), y + Inches(0.06), Inches(0.42), Inches(0.42), fill=CARD2, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+            _text(s, Inches(0.6), y + Inches(0.06), Inches(0.42), Inches(0.42),
+                  [(L.bn(i + 1), 13, True, B3)], anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
+            paras = [(h, hs, True, TEXT)]
+            if d:
+                paras.append((d, ds, False, MUTE))
+            _text(s, Inches(1.2), y, Inches(11.5), per, paras)
+        return s
+
+    def picture(self, kicker, title, path, caption=''):
+        img = _image(path)
+        if img is None:
+            return None
+        s = self.slide()
+        self.heading(s, kicker, title)
+        data, (pw, ph) = img
+        box_w, box_h = Inches(12.1), Inches(4.35 if caption else 4.85)
+        scale = min(box_w / pw, box_h / ph)
+        w, h = int(pw * scale), int(ph * scale)
+        x = int((W - w) / 2)
+        s.shapes.add_picture(io.BytesIO(data), x, Inches(1.9), w, h)
+        if caption:
+            _text(s, Inches(0.6), Inches(1.9) + h + Inches(0.08), Inches(12.1), Inches(0.6),
+                  [(_clip(caption, 190), 12, False, MUTE)], align=PP_ALIGN.CENTER)
+        return s
+
     def closing(self, nxt):
         s = self.slide()
         self.heading(s, 'পরের ধাপ', 'আগামীকাল')
@@ -215,6 +264,39 @@ class Deck:
 
     def save(self, path):
         self.prs.save(path)
+
+
+def _image(src):
+    """(bytes, (w, h)) for a lesson picture; SVG diagrams come from the
+    pre-rendered PNGs in FIG_CACHE (see render_svgs.js)."""
+    root = L.ROOT
+    if src.endswith('.svg'):
+        day_dir = os.path.basename(os.path.dirname(src))
+        path = os.path.join(FIG_CACHE, day_dir, os.path.splitext(os.path.basename(src))[0] + '.png')
+    else:
+        path = os.path.join(root, src)
+    if not os.path.exists(path):
+        print('  ! picture missing:', path)
+        return None
+    im = Image.open(path)
+    if im.mode in ('RGBA', 'LA', 'P') and not src.endswith('.svg'):
+        im = im.convert('RGB')
+    if im.width > 1800:
+        im = im.resize((1800, int(im.height * 1800 / im.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    if src.endswith('.svg'):
+        im.save(buf, 'PNG', optimize=True)
+    else:
+        im.convert('RGB').save(buf, 'JPEG', quality=82, optimize=True)
+    return buf.getvalue(), im.size
+
+
+def part_pairs(body):
+    for items in (L.h3_items(body), L.lead_items(body)):
+        items = [(h, d) for h, d in items if h and h not in ('প্রম্পট', 'প্রম্পট লাইব্রেরি')]
+        if 2 <= len(items) <= 5 and all(d for _, d in items):
+            return items
+    return None
 
 
 def part_lines(body):
@@ -237,23 +319,44 @@ def build(day, out_path):
     c = d['content']
     deck = Deck(day, d['title'], d.get('group', {}))
     deck.cover(L.field(c, 'আজকের লক্ষ্য'))
-    secs = [(t, b) for t, b in L.sections(c) if t]
-    parts = [(t, b) for t, b in secs if not any(k in t for k in SKIP)]
-    deck.bullets('আজকের পথ', 'আজ আমরা যা শিখব', [L.strip_num(L.plain(t)) for t, _ in parts], numbered=True, limit=14)
-    for i, (t, body) in enumerate(parts, 1):
+    pics = {}
+    for i, lst in L.images(day).items():
+        for src, alt in lst:
+            pics.setdefault(PICTURE_PART.get(src, i), []).append((src, alt))
+    allsecs = list(enumerate(L.sections(c)))
+    parts = [(i, t, b) for i, (t, b) in allsecs if t and not any(k in t for k in SKIP)]
+    deck.bullets('আজকের পথ', 'আজ আমরা যা শিখব', [L.strip_num(L.plain(t)) for _, t, _ in parts], numbered=True, limit=14)
+    shown = set()
+    n = 0
+    for i, t, body in [(i, t, b) for i, (t, b) in allsecs if t]:
         name = L.strip_num(L.plain(t))
-        kicker = 'অংশ %s' % L.bn(i)
-        lines = part_lines(body)
-        if 'শুরুর কথা' in t:
-            lines = L.bold_leads(body)[:4]
-            if len(lines) < 2:
-                lines = L.first_sentences(body, 3) + lines
-        deck.bullets(kicker, name, lines)
-        tbs = [tb for tb in L.tables(body) if 2 <= len(tb[0]) <= 5 and 2 <= len(tb[1]) <= 10
-               and any(h.strip() for h in tb[0])]
-        if tbs:
-            hd, rows = tbs[0]
-            deck.table(kicker + ' · ছক', name, hd, rows)
+        skipped = any(k in t for k in SKIP)
+        if not skipped:
+            n += 1
+            kicker = 'অংশ %s' % L.bn(n)
+            pairs = None if 'শুরুর কথা' in t else part_pairs(body)
+            if pairs:
+                deck.points(kicker, name, pairs)
+            else:
+                lines = part_lines(body)
+                if 'শুরুর কথা' in t:
+                    lines = L.bold_leads(body)[:4]
+                    if len(lines) < 2:
+                        lines = L.first_sentences(body, 3) + lines
+                deck.bullets(kicker, name, lines)
+        else:
+            kicker = 'ছবিতে'
+        for src, alt in pics.get(i, []) + (pics.get(0, []) if i == 1 else []):
+            if src in shown:
+                continue
+            shown.add(src)
+            deck.picture(kicker + ' · ছবি' if not skipped else kicker, name, src, alt)
+        if not skipped:
+            tbs = [tb for tb in L.tables(body) if 2 <= len(tb[0]) <= 5 and 2 <= len(tb[1]) <= 10
+                   and any(h.strip() for h in tb[0])]
+            if tbs:
+                hd, rows = tbs[0]
+                deck.table(kicker + ' · ছক', name, hd, rows)
     pts, nxt = L.five_points(c)
     if pts:
         deck.bullets('মনে রাখুন', 'আজকের পাঁচটা কথা', pts, numbered=True)
