@@ -18,7 +18,8 @@ function loadDay(dnum){
     .then(r=>{ if(!r.ok) throw new Error('day '+dnum+' HTTP '+r.status); return r.json(); })
     .then(d=>{
       DAYS[dnum] = d;
-      GROUPS[dnum] = d.group || {emoji:'📘', title:''};
+      // Module labels come from data/nav.json, so one file decides them for the sidebar, home and day header.
+      GROUPS[dnum] = (NAV && NAV.groups && NAV.groups[dnum]) || d.group || {emoji:'📘', title:''};
       ANCHORS[dnum] = d.anchors || [];
       return fetch(DATA+'ins/'+dnum+'.json')
         .then(r=> r.ok ? r.json() : null)
@@ -34,6 +35,11 @@ function mountPage(dnum, d){
   const wrap = document.createElement('div');
   wrap.innerHTML = d.shell;
   const node = wrap.firstElementChild;
+  const g = GROUPS[dnum];
+  const lbl = node.querySelector('.day-title-block .dlabel');
+  if(g && lbl){ lbl.textContent = g.emoji+' '+g.title+' · Day '+dnum; }
+  const tb = node.querySelector('.day-title-block');
+  if(g && tb && g.color){ tb.style.setProperty('--gc', g.color); }
   host.appendChild(node);
   a11yShell(node);
   buildFooter(dnum);
