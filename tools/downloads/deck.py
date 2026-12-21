@@ -30,15 +30,6 @@ B3 = RGBColor(0x3F, 0xD4, 0xC6)
 W, H = Inches(13.333), Inches(7.5)
 FIG_CACHE = os.environ.get('FIG_CACHE', '/tmp/figcache')
 
-# Pictures the site shows one part early (the masterclass block sits at the
-# end of the part before). In the slides they go with the part they explain.
-PICTURE_PART = {
-    'assets/img/day23/d23-03-s2.webp': 3,
-    'assets/img/day23/d23-04-s3.webp': 4,
-    'assets/img/day23/d23-06-s5.webp': 6,
-    'assets/img/day23/d23-07-s6.webp': 7,
-}
-
 SKIP = ('রেফারেন্স', 'প্রম্পট লাইব্রেরি', 'আজকের ল্যাব', 'পাঁচটা কথা', 'পর্যালোচনা চেকলিস্ট',
         'আজকের Job Sheet', 'দ্রুত যাচাই', 'Phase 1 সমাপ্তি', 'হাতে-কলমে ওয়ার্কফ্লো', 'সম্পূর্ণ উদাহরণ')
 
@@ -322,7 +313,7 @@ def build(day, out_path):
     pics = {}
     for i, lst in L.images(day).items():
         for src, alt in lst:
-            pics.setdefault(PICTURE_PART.get(src, i), []).append((src, alt))
+            pics.setdefault(i, []).append((src, alt))
     allsecs = list(enumerate(L.sections(c)))
     parts = [(i, t, b) for i, (t, b) in allsecs if t and not any(k in t for k in SKIP)]
     deck.bullets('আজকের পথ', 'আজ আমরা যা শিখব', [L.strip_num(L.plain(t)) for _, t, _ in parts], numbered=True, limit=14)
